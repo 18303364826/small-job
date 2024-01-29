@@ -54,7 +54,8 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
                 currentSum -= difference;
             }
         }
-
+        System.err.println("tempParts = " + tempParts);
+        Object obj = this.CumulativeCalculation(tempParts);
         // 将临时列表中的数据放入Map中，并随机打乱顺序后添加到sumList中
         for (long part : tempParts) {
             resultMap.put((long) (resultMap.size() + 1), part);
@@ -66,5 +67,39 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
         response.setSumList(sumList);
 
         return response;
+    }
+
+    @Override
+    public Object CumulativeCalculation(List<Long> tempParts) {
+        for (Long tempPart : tempParts) {
+            List<Long> longs = randomSplitToZero(tempPart, 5);
+            System.out.println("longs = " + longs);
+        }
+        return null;
+    }
+
+    public List<Long> randomSplitToZero(long total, int splitNumber) {
+        if (splitNumber <= 0 || splitNumber > total * 2 + 1) {
+            throw new IllegalArgumentException("Invalid splitNumber");
+        }
+
+        Random random = new Random();
+        List<Long> parts = new ArrayList<>(splitNumber);
+
+        while (total != 0 && parts.size() < splitNumber - 1) {
+            long value = Math.abs(random.nextInt((int) total * 2) + 1); // 随机生成一个1到(2*剩余总和)之间的正整数
+            long oppositeValue = -value; // 对应的负数
+
+            parts.add(value);
+            parts.add(oppositeValue);
+
+            total -= value + oppositeValue;
+        }
+
+        // 处理最后一个数使得所有数字之和为零
+        long lastValue = total;
+        parts.add(lastValue);
+
+        return parts;
     }
 }

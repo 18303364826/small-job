@@ -2,6 +2,8 @@ package cn.split.service;
 
 import cn.split.pojo.FigureSplitSum;
 
+import java.util.List;
+
 public interface FigureSplitSumService {
 
     /**
@@ -11,4 +13,6 @@ public interface FigureSplitSumService {
      * @return 结果
      */
     Object splitSum(FigureSplitSum figureSplitSum);
+
+    Object CumulativeCalculation(List<Long> tempParts);
 }
