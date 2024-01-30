@@ -7,6 +7,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.*;
 
+/**
+ * @author zht
+ */
 @Service
 public class FigureSplitSumServiceImpl implements FigureSplitSumService {
 
@@ -34,7 +37,7 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
 
         List<Integer> randomSplits = generateRandomSplits(requestFigure, splitNumber, sonSplitNumber);
         List<Map<Integer, Integer>> sumList = new ArrayList<>();
-        Map<Integer, Integer> currentMap = new HashMap<>();
+        Map<Integer, Integer> currentMap = new HashMap<>(16);
         for (Integer number : randomSplits) {
             currentMap.put(number, number);
         }
@@ -46,13 +49,22 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
         return response;
     }
 
+    /**
+     * 获取随机数集合
+     *
+     * @param total          随机数
+     * @param count          拆分数量
+     * @param sonSplitNumber 子拆分数量
+     * @return 随机数集合
+     */
     public static List<Integer> generateRandomSplits(Integer total, int count, int sonSplitNumber) {
         Random random = new Random();
         List<Integer> splits = new ArrayList<>(count);
 
         Integer remaining = total;
         while (splits.size() < count - 1) {
-            Integer randomSplit = random.nextInt((int) (remaining / 2)) + 1; // 随机值范围从1到剩余数值的一半
+            // 随机值范围从1到剩余数值的一半
+            int randomSplit = random.nextInt(remaining / 2) + 1;
             remaining -= randomSplit;
             splits.add(randomSplit);
         }
