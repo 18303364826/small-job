@@ -40,7 +40,7 @@ public class ResultObject {
         Map<String, Object> wrapped = new HashMap<>(16);
         wrapped.put(STATUS, STATUS_ERROR);
         if (null != obj) {
-            wrapped.put("OBJ", obj);
+            wrapped.put(STATUS_ERROR_OBJ, obj);
         }
 
         return wrapped;
