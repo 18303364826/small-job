@@ -13,93 +13,58 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
     /**
      * 获取拆分和列表
      *
-     * @param figureSplitSum 数字拆分请求体
+     * @param request 数字拆分请求体
      * @return 结果
      */
     @Override
-    public Object splitSum(FigureSplitSum figureSplitSum) {
-        if (figureSplitSum.getRequestFigure() <= 0 || figureSplitSum.getSplitNumber() <= 0 ||
-                figureSplitSum.getRequestFigure() < figureSplitSum.getSplitNumber()) {
-            throw new IllegalArgumentException("Invalid requestFigure or splitNumber");
-        }
-
-        Random random = new Random();
-        List<Map<Long, Long>> sumList = new ArrayList<>();
-        Map<Long, Long> resultMap = new HashMap<>();
-
-        long totalSum = figureSplitSum.getRequestFigure();
-        int splitNumber = figureSplitSum.getSplitNumber();
-
-        // 初始化一个临时列表，用于累积随机生成的数值
-        List<Long> tempParts = new ArrayList<>(splitNumber);
-
-        for (int i = 0; i < splitNumber - 1; i++) {
-            long part = random.nextInt((int)(totalSum / splitNumber) + 1); // 随机数范围从1到剩余可分配的最大值
-            tempParts.add(part);
-            totalSum -= part;
-        }
-        // 添加最后一部分，确保总和准确无误
-        tempParts.add(totalSum);
-
-        // 对临时列表进行排序，并累计求和
-        Collections.sort(tempParts);
-        long currentSum = 0;
-        for (int i = 0; i < tempParts.size(); i++) {
-            currentSum += tempParts.get(i);
-            // 如果当前累积和大于目标总和，则从下一个较大的数中借位
-            while (currentSum > totalSum && i < tempParts.size() - 1) {
-                long difference = currentSum - totalSum;
-                tempParts.set(i + 1, tempParts.get(i + 1) + difference);
-                tempParts.set(i, tempParts.get(i) - difference);
-                currentSum -= difference;
-            }
-        }
-        System.err.println("tempParts = " + tempParts);
-        Object obj = this.CumulativeCalculation(tempParts);
-        // 将临时列表中的数据放入Map中，并随机打乱顺序后添加到sumList中
-        for (long part : tempParts) {
-            resultMap.put((long) (resultMap.size() + 1), part);
-        }
-        sumList.add(resultMap);
-
+    public Object splitSum(FigureSplitSum request) {
+// 初始化响应体
         responseBody response = new responseBody();
-        response.setRequestFigure(figureSplitSum.getRequestFigure());
+
+        // 获取要拆分的数字
+        Integer requestFigure = request.getRequestFigure();
+        // 获取拆分的数量
+        int splitNumber = request.getSplitNumber();
+
+        int sonSplitNumber = request.getSonSplitNumber();
+
+        if (splitNumber <= 0 || requestFigure < splitNumber) {
+            throw new IllegalArgumentException("Invalid arguments: splitNumber should be positive and less than or equal to the requestFigure");
+        }
+
+        List<Integer> randomSplits = generateRandomSplits(requestFigure, splitNumber, sonSplitNumber);
+        List<Map<Integer, Integer>> sumList = new ArrayList<>();
+        Map<Integer, Integer> currentMap = new HashMap<>();
+        for (Integer number : randomSplits) {
+            currentMap.put(number, number);
+        }
+        sumList.add(currentMap);
+
+        response.setRequestFigure(requestFigure);
         response.setSumList(sumList);
 
         return response;
     }
 
-    @Override
-    public Object CumulativeCalculation(List<Long> tempParts) {
-        for (Long tempPart : tempParts) {
-            List<Long> longs = randomSplitToZero(tempPart, 5);
-            System.out.println("longs = " + longs);
-        }
-        return null;
-    }
-
-    public List<Long> randomSplitToZero(long total, int splitNumber) {
-        if (splitNumber <= 0 || splitNumber > total * 2 + 1) {
-            throw new IllegalArgumentException("Invalid splitNumber");
-        }
-
+    public static List<Integer> generateRandomSplits(Integer total, int count, int sonSplitNumber) {
         Random random = new Random();
-        List<Long> parts = new ArrayList<>(splitNumber);
+        List<Integer> splits = new ArrayList<>(count);
 
-        while (total != 0 && parts.size() < splitNumber - 1) {
-            long value = Math.abs(random.nextInt((int) total * 2) + 1); // 随机生成一个1到(2*剩余总和)之间的正整数
-            long oppositeValue = -value; // 对应的负数
-
-            parts.add(value);
-            parts.add(oppositeValue);
-
-            total -= value + oppositeValue;
+        Integer remaining = total;
+        while (splits.size() < count - 1) {
+            Integer randomSplit = random.nextInt((int) (remaining / 2)) + 1; // 随机值范围从1到剩余数值的一半
+            remaining -= randomSplit;
+            splits.add(randomSplit);
         }
+        // 最后一个数直接用剩余的数值填满
+        splits.add(remaining);
 
-        // 处理最后一个数使得所有数字之和为零
-        long lastValue = total;
-        parts.add(lastValue);
-
-        return parts;
+        // 检查总和是否正确
+        if (splits.stream().anyMatch(split -> split < sonSplitNumber) || splits.stream().mapToLong(Integer::longValue).sum() != total) {
+            // 如果不正确，重新生成（这里可以优化为循环直至满足条件为止）
+            return generateRandomSplits(total, count, sonSplitNumber);
+        }
+        return splits;
     }
+
 }

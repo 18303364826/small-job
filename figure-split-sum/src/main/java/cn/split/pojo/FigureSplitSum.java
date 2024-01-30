@@ -8,7 +8,7 @@ public class FigureSplitSum {
     /**
      * 要计算的数字
      */
-    private Long requestFigure;
+    private Integer requestFigure;
 
     /**
      * 拆分个数
@@ -17,11 +17,11 @@ public class FigureSplitSum {
 
     private Integer sonSplitNumber;
 
-    public Long getRequestFigure() {
+    public Integer getRequestFigure() {
         return requestFigure;
     }
 
-    public void setRequestFigure(Long requestFigure) {
+    public void setRequestFigure(Integer requestFigure) {
         this.requestFigure = requestFigure;
     }
 

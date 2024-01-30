@@ -14,5 +14,4 @@ public interface FigureSplitSumService {
      */
     Object splitSum(FigureSplitSum figureSplitSum);
 
-    Object CumulativeCalculation(List<Long> tempParts);
 }

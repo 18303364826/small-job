@@ -11,26 +11,26 @@ public class responseBody {
     /**
      * 要计算的数字
      */
-    private Long requestFigure;
+    private Integer requestFigure;
 
     /**
      * 返回计算后的列表
      */
-    private List<Map<Long, Long>> sumList;
+    private List<Map<Integer, Integer>> sumList;
 
-    public Long getRequestFigure() {
+    public Integer getRequestFigure() {
         return requestFigure;
     }
 
-    public void setRequestFigure(Long requestFigure) {
+    public void setRequestFigure(Integer requestFigure) {
         this.requestFigure = requestFigure;
     }
 
-    public List<Map<Long, Long>> getSumList() {
+    public List<Map<Integer, Integer>> getSumList() {
         return sumList;
     }
 
-    public void setSumList(List<Map<Long, Long>> sumList) {
+    public void setSumList(List<Map<Integer, Integer>> sumList) {
         this.sumList = sumList;
     }
 }
