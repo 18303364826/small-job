@@ -2,8 +2,6 @@ package cn.split.service;
 
 import cn.split.pojo.FigureSplitSum;
 
-import java.util.List;
-
 public interface FigureSplitSumService {
 
     /**
