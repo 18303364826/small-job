@@ -11,16 +11,18 @@ import java.util.List;
  */
 @Setter
 @Getter
-public class responseBody {
+public class ResponseBody {
 
     /**
      * 要计算的数字
      */
-    private Integer requestFigure;
+    private Integer requestNumber;
+
+    private Integer parentNumber;
 
     /**
      * 返回计算后的列表
      */
-    private List<Integer> sumList;
+    private List<Integer> sonNumberList;
 
 }

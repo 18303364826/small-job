@@ -8,7 +8,6 @@ import java.util.Random;
  * @author Administrator
  */
 public class Utils {
-    int recursionLimit = 1000; // 假设设置最大递归次数为1000次
 
     /**
      * 获取随机数集合
@@ -44,10 +43,9 @@ public class Utils {
                 splits.add(remaining);
 
                 // Check if the generated sequence satisfies the conditions
-                if (splits.stream().noneMatch(split -> split < sonSplitNumber)
-                        && splits.stream().mapToLong(Integer::longValue).sum() == total
-                        && splits.size() == count) {
-                    return splits; // Conditions met, so return the result
+                if (splits.stream().noneMatch(split -> split < sonSplitNumber) && splits.stream().mapToLong(Integer::longValue).sum() == total && splits.size() == count) {
+                    // Conditions met, so return the result
+                    return splits;
                 }
             } catch (Exception e) {
                 System.out.println("remaining = " + remaining);
@@ -58,5 +56,45 @@ public class Utils {
         }
 
         throw new RuntimeException("Exceeded maximum attempts to generate a valid random split.");
+    }
+
+    public static List<Integer> splitNumber(int sum, int total) {
+        if (total <= 0 || sum <= 0) {
+            throw new IllegalArgumentException("Invalid parameters: Total should be positive and exactly 2 for this problem.");
+        }
+
+        Random random = new Random();
+        List<Integer> sonList = new ArrayList<>();
+        // 随机生成第一个非零整数
+        int firstNumber = Math.abs(random.nextInt(sum / 2 + 1));
+        sonList.add(firstNumber);
+
+        // 计算第二个数，确保两者之和为负且绝对值等于sum
+        int secondNumber = -sum + firstNumber;
+        sonList.add(secondNumber);
+
+        // 随机决定第三个数的正负，但必须与前两个数不同以避免连续或重复
+        boolean isNegativeThird = random.nextBoolean();
+        int thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(sum / 4 + 1)) : Math.abs(random.nextInt(sum / 4 + 1));
+        while (thirdNumber == 0 || thirdNumber == firstNumber || thirdNumber == -secondNumber) {
+            thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(sum / 4 + 1)) : Math.abs(random.nextInt(sum / 4 + 1));
+        }
+        sonList.add(thirdNumber);
+
+        return sonList;
+    }
+
+    public static List<Integer> getSonList(int sum, int total) {
+        List<Integer> sonList;
+        do {
+            sonList = splitNumber(sum, total);
+            System.err.println("sonList.size() = " + sonList.size());
+        } while (!isValid(sonList, sum, total));
+        return sonList;
+    }
+
+    public static boolean isValid(List<Integer> sonList, int targetSum, int total) {
+        int sum = sonList.stream().mapToInt(Integer::intValue).sum();
+        return sonList.size() == total && sum < 0 && Math.abs(sum) == targetSum && !sonList.contains(0);
     }
 }

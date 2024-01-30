@@ -1,7 +1,7 @@
 package cn.split.service.impl;
 
 import cn.split.pojo.FigureSplitSum;
-import cn.split.pojo.responseBody;
+import cn.split.pojo.ResponseBody;
 import cn.split.service.FigureSplitSumService;
 import cn.split.utils.ResultObject;
 import cn.split.utils.Utils;
@@ -28,33 +28,40 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
      */
     @Override
     public Object splitSum(FigureSplitSum request) {
-        // 初始化响应体
-        responseBody response = new responseBody();
-
         // 获取要拆分的数字
-        Integer requestFigure = request.getRequestFigure();
+        Integer requestNumber = request.getRequestNumber();
         // 获取拆分的数量
-        int splitNumber = request.getSplitNumber();
+        int parentSplitAmount = request.getParentSplitAmount();
 
-        int sonSplitNumber = request.getSonSplitNumber();
+        int sonSplitAmount = request.getSonSplitAmount();
 
-        if (splitNumber <= 0 || requestFigure < splitNumber) {
-            logger.error("无效参数：splitNumber:{} 应为正数且小于或等于 requestFigure:{}", splitNumber, requestFigure);
+        if (parentSplitAmount <= 0 || requestNumber < parentSplitAmount) {
+            logger.error("无效参数：parentSplitAmount:{} 应为正数且小于或等于 requestNumber:{}", parentSplitAmount, requestNumber);
             return ResultObject.wrapError("当前数据无法拆分，请更换拆分个数或增大拆分数或减小子拆分数");
         }
-        List<Integer> sonSplitNumberList = new ArrayList<>();
-        List<Integer> randomSplits = null;
+        List<Integer> parentNumberList = null;
         try {
-            randomSplits = Utils.generateRandomSplits(requestFigure, splitNumber, sonSplitNumber, 100);
-            logger.info("第一次拆分集合randomSplits:{}", randomSplits);
+            parentNumberList = Utils.generateRandomSplits(requestNumber, parentSplitAmount, sonSplitAmount, 100);
+            logger.info("第一次拆分集合randomSplits:{}", parentNumberList);
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("异常：{}", "递归异常");
             return ResultObject.wrapError("当前数据无法拆分，请更换拆分个数或增大拆分数或减小子拆分数");
         }
-        response.setRequestFigure(requestFigure);
-        response.setSumList(randomSplits);
-
-        return ResultObject.wrapData(response);
+        List<ResponseBody> responseBodyList = new ArrayList<>();
+        for (Integer parentNumber : parentNumberList) {
+            // 初始化响应体
+            ResponseBody responseBody = new ResponseBody();
+            List<Integer> sonList = Utils.getSonList(parentNumber, sonSplitAmount);
+            responseBody.setRequestNumber(requestNumber);
+            responseBody.setParentNumber(parentNumber);
+            responseBody.setSonNumberList(sonList);
+            responseBodyList.add(responseBody);
+            System.err.println("----------------------------------");
+            System.err.println("parentNumber = " + parentNumber);
+            System.err.println("sonList = " + sonList);
+            System.err.println("----------------------------------");
+        }
+        return ResultObject.wrapData(responseBodyList);
     }
 }

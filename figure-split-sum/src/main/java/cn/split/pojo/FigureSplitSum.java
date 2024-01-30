@@ -15,16 +15,16 @@ public class FigureSplitSum {
     /**
      * 要计算的数字
      */
-    private Integer requestFigure;
+    private Integer requestNumber;
 
     /**
-     * 拆分个数
+     * 父拆分个数
      */
-    private Integer splitNumber;
+    private Integer parentSplitAmount;
 
     /**
      * 子拆分数
      */
-    private Integer sonSplitNumber;
+    private Integer sonSplitAmount;
 
 }
