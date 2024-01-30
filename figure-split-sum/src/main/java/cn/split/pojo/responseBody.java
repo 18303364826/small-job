@@ -1,11 +1,16 @@
 package cn.split.pojo;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.List;
-import java.util.Map;
 
 /**
  * 响应体
+ * @author Administrator
  */
+@Setter
+@Getter
 public class responseBody {
 
     /**
@@ -16,21 +21,6 @@ public class responseBody {
     /**
      * 返回计算后的列表
      */
-    private List<Map<Integer, Integer>> sumList;
+    private List<Integer> sumList;
 
-    public Integer getRequestFigure() {
-        return requestFigure;
-    }
-
-    public void setRequestFigure(Integer requestFigure) {
-        this.requestFigure = requestFigure;
-    }
-
-    public List<Map<Integer, Integer>> getSumList() {
-        return sumList;
-    }
-
-    public void setSumList(List<Map<Integer, Integer>> sumList) {
-        this.sumList = sumList;
-    }
 }

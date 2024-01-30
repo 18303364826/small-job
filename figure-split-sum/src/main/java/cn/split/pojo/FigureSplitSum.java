@@ -1,8 +1,15 @@
 package cn.split.pojo;
 
+import lombok.Getter;
+import lombok.Setter;
+
 /**
  * 请求体
+ *
+ * @author Administrator
  */
+@Setter
+@Getter
 public class FigureSplitSum {
 
     /**
@@ -15,29 +22,9 @@ public class FigureSplitSum {
      */
     private Integer splitNumber;
 
+    /**
+     * 子拆分数
+     */
     private Integer sonSplitNumber;
 
-    public Integer getRequestFigure() {
-        return requestFigure;
-    }
-
-    public void setRequestFigure(Integer requestFigure) {
-        this.requestFigure = requestFigure;
-    }
-
-    public Integer getSplitNumber() {
-        return splitNumber;
-    }
-
-    public void setSplitNumber(Integer splitNumber) {
-        this.splitNumber = splitNumber;
-    }
-
-    public Integer getSonSplitNumber() {
-        return sonSplitNumber;
-    }
-
-    public void setSonSplitNumber(Integer sonSplitNumber) {
-        this.sonSplitNumber = sonSplitNumber;
-    }
 }

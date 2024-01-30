@@ -8,6 +8,7 @@ import java.util.Random;
  * @author Administrator
  */
 public class Utils {
+    int recursionLimit = 1000; // 假设设置最大递归次数为1000次
 
     /**
      * 获取随机数集合
@@ -17,25 +18,45 @@ public class Utils {
      * @param sonSplitNumber 子拆分数量
      * @return 随机数集合
      */
-    public static List<Integer> generateRandomSplits(Integer total, int count, int sonSplitNumber) {
+    public static List<Integer> generateRandomSplits(Integer total, int count, int sonSplitNumber, int maxAttempts) {
         Random random = new Random();
         List<Integer> splits = new ArrayList<>(count);
 
         Integer remaining = total;
-        while (splits.size() < count - 1) {
-            // 随机值范围从1到剩余数值的一半
-            int randomSplit = random.nextInt(remaining / 2) + 1;
-            remaining -= randomSplit;
-            splits.add(randomSplit);
-        }
-        // 最后一个数直接用剩余的数值填满
-        splits.add(remaining);
+        int attempts = 0;
 
-        // 检查总和是否正确
-        if (splits.stream().anyMatch(split -> split < sonSplitNumber) || splits.stream().mapToLong(Integer::longValue).sum() != total) {
-            // 如果不正确，重新生成（这里可以优化为循环直至满足条件为止）
-            return generateRandomSplits(total, count, sonSplitNumber);
+        while (attempts < maxAttempts) {
+            // Reset the list and start again if we've made an attempt already
+            if (attempts > 0) {
+                splits.clear();
+                remaining = total;
+            }
+
+            try {
+                while (splits.size() < count - 1) {
+                    if (remaining == 1) {
+                        break;
+                    }
+                    int randomSplit = random.nextInt(remaining / 2) + 1;
+                    remaining -= randomSplit;
+                    splits.add(randomSplit);
+                }
+                splits.add(remaining);
+
+                // Check if the generated sequence satisfies the conditions
+                if (splits.stream().noneMatch(split -> split < sonSplitNumber)
+                        && splits.stream().mapToLong(Integer::longValue).sum() == total
+                        && splits.size() == count) {
+                    return splits; // Conditions met, so return the result
+                }
+            } catch (Exception e) {
+                System.out.println("remaining = " + remaining);
+                throw new RuntimeException(e);
+            }
+
+            attempts++;
         }
-        return splits;
+
+        throw new RuntimeException("Exceeded maximum attempts to generate a valid random split.");
     }
 }

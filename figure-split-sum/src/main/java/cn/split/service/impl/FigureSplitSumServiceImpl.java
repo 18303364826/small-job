@@ -3,13 +3,14 @@ package cn.split.service.impl;
 import cn.split.pojo.FigureSplitSum;
 import cn.split.pojo.responseBody;
 import cn.split.service.FigureSplitSumService;
+import cn.split.utils.ResultObject;
 import cn.split.utils.Utils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 
 /**
@@ -17,6 +18,7 @@ import java.util.Map;
  */
 @Service
 public class FigureSplitSumServiceImpl implements FigureSplitSumService {
+    private static final Logger logger = LoggerFactory.getLogger(FigureSplitSumServiceImpl.class);
 
     /**
      * 获取拆分和列表
@@ -26,7 +28,7 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
      */
     @Override
     public Object splitSum(FigureSplitSum request) {
-// 初始化响应体
+        // 初始化响应体
         responseBody response = new responseBody();
 
         // 获取要拆分的数字
@@ -37,20 +39,22 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
         int sonSplitNumber = request.getSonSplitNumber();
 
         if (splitNumber <= 0 || requestFigure < splitNumber) {
-            throw new IllegalArgumentException("Invalid arguments: splitNumber should be positive and less than or equal to the requestFigure");
+            logger.error("无效参数：splitNumber:{} 应为正数且小于或等于 requestFigure:{}", splitNumber, requestFigure);
+            return ResultObject.wrapError("当前数据无法拆分，请更换拆分个数或增大拆分数或减小子拆分数");
         }
         List<Integer> sonSplitNumberList = new ArrayList<>();
-        List<Integer> randomSplits = Utils.generateRandomSplits(requestFigure, splitNumber, sonSplitNumber);
-        List<Map<Integer, Integer>> sumList = new ArrayList<>();
-        Map<Integer, Integer> currentMap = new HashMap<>(16);
-        for (Integer number : randomSplits) {
-            currentMap.put(number, number);
+        List<Integer> randomSplits = null;
+        try {
+            randomSplits = Utils.generateRandomSplits(requestFigure, splitNumber, sonSplitNumber, 100);
+            logger.info("第一次拆分集合randomSplits:{}", randomSplits);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("异常：{}", "递归异常");
+            return ResultObject.wrapError("当前数据无法拆分，请更换拆分个数或增大拆分数或减小子拆分数");
         }
-        sumList.add(currentMap);
-
         response.setRequestFigure(requestFigure);
-        response.setSumList(sumList);
+        response.setSumList(randomSplits);
 
-        return response;
+        return ResultObject.wrapData(response);
     }
 }
