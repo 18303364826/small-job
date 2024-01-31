@@ -84,17 +84,17 @@ public class Utils {
         return sonList;
     }
 
-    public static List<Integer> getSonList(int sum, int total) {
+    public static List<Integer> getSonList(int parentNumber, int sonSplitAmount) {
         List<Integer> sonList;
         do {
-            sonList = splitNumber(sum, total);
+            sonList = splitNumber(parentNumber, sonSplitAmount);
             System.err.println("sonList.size() = " + sonList.size());
-        } while (!isValid(sonList, sum, total));
+        } while (!isValid(sonList, parentNumber, sonSplitAmount));
         return sonList;
     }
 
-    public static boolean isValid(List<Integer> sonList, int targetSum, int total) {
+    public static boolean isValid(List<Integer> sonList, int parentNumber, int sonSplitAmount) {
         int sum = sonList.stream().mapToInt(Integer::intValue).sum();
-        return sonList.size() == total && sum < 0 && Math.abs(sum) == targetSum && !sonList.contains(0);
+        return /*sonList.size() == sonSplitAmount &&*/ sum < 0 && Math.abs(sum) == parentNumber && !sonList.contains(0);
     }
 }
