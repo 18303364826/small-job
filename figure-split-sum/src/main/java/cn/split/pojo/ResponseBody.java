@@ -1,7 +1,6 @@
 package cn.split.pojo;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.List;
 
@@ -12,6 +11,9 @@ import java.util.List;
  */
 @Setter
 @Getter
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class ResponseBody {
 
     /**
@@ -28,5 +30,7 @@ public class ResponseBody {
      * 返回计算后的列表
      */
     private List<Integer> sonNumberList;
+
+    private List<Integer> parentNumberList;
 
 }

@@ -2,6 +2,7 @@ package cn.split.service.impl;
 
 import cn.split.pojo.FigureSplitSum;
 import cn.split.pojo.ResponseBody;
+import cn.split.pojo.ResponseBody2;
 import cn.split.service.FigureSplitSumService;
 import cn.split.utils.ResultObject;
 import cn.split.utils.Utils;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 
 /**
@@ -63,5 +65,46 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
             System.err.println("----------------------------------");
         }
         return ResultObject.wrapData(responseBodyList);
+    }
+
+    /**
+     * 数字拆分新需求
+     *
+     * @param request 入参
+     * @return 结果
+     */
+    @Override
+    public Object list2obj(FigureSplitSum request) {
+        // 获取要拆分的数字
+        Integer requestNumber = request.getRequestNumber();
+        // 获取拆分的数量
+        int parentSplitAmount = request.getParentSplitAmount();
+
+        int sonSplitAmount = request.getSonSplitAmount();
+
+        if (parentSplitAmount <= 0 || requestNumber < parentSplitAmount) {
+            logger.error("无效参数：parentSplitAmount:{} 应为正数且小于或等于 requestNumber:{}", parentSplitAmount, requestNumber);
+            return ResultObject.wrapError("当前数据无法拆分，请更换拆分个数或增大拆分数或减小子拆分数");
+        }
+        List<Integer> parentNumberList;
+        try {
+            parentNumberList = Utils.generateRandomSplits(requestNumber, parentSplitAmount, sonSplitAmount, 100);
+            logger.info("第一次拆分集合randomSplits:{}", parentNumberList);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("异常：{}", "递归异常");
+            return ResultObject.wrapError("当前数据无法拆分，请更换拆分个数或增大拆分数或减小子拆分数");
+        }
+        ResponseBody2 res2 = new ResponseBody2();
+        res2.setRequestNumber(requestNumber);
+        Random random = new Random();
+        for (int i = 0; i < parentNumberList.size(); i++) {
+            // 随机决定是否改变当前元素的符号
+            if (random.nextBoolean()) {
+                parentNumberList.set(i, -parentNumberList.get(i));
+            }
+        }
+        res2.setParentNumberList(parentNumberList);
+        return ResultObject.wrapData(res2);
     }
 }

@@ -2,6 +2,9 @@ package cn.split.service;
 
 import cn.split.pojo.FigureSplitSum;
 
+/**
+ * @author Administrator
+ */
 public interface FigureSplitSumService {
 
     /**
@@ -12,4 +15,11 @@ public interface FigureSplitSumService {
      */
     Object splitSum(FigureSplitSum figureSplitSum);
 
+    /**
+     * 数字拆分新需求
+     *
+     * @param figureSplitSum 入参
+     * @return 结果
+     */
+    Object list2obj(FigureSplitSum figureSplitSum);
 }

@@ -1,7 +1,8 @@
 package cn.split.pojo;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
+
+import java.io.Serializable;
 
 /**
  * 请求体
@@ -10,7 +11,12 @@ import lombok.Setter;
  */
 @Setter
 @Getter
-public class FigureSplitSum {
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class FigureSplitSum implements Serializable {
+
+    private static final long serialVersionUID = -1242493306307174690L;
 
     /**
      * 要计算的数字
