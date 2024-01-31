@@ -51,7 +51,9 @@ public class Utils {
                 splits.add(remaining);
 
                 // Check if the generated sequence satisfies the conditions
-                if (splits.stream().noneMatch(split -> split < sonSplitNumber) && splits.stream().mapToLong(Integer::longValue).sum() == total && splits.size() == count) {
+                if (/*splits.stream().noneMatch(split -> split < sonSplitNumber)
+                        && */splits.stream().mapToLong(Integer::longValue).sum() == total
+                        && splits.size() == count) {
                     // Conditions met, so return the result
                     return splits;
                 }

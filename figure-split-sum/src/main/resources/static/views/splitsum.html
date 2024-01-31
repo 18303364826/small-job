@@ -1,41 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <title>拆分数</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>拆分数</title>
+    <style>
+        #split-button {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #409eff;
+            color: #fff;
+            text-align: center;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-<h1>拆分数</h1>
 <form id="split-form">
-    <label for="input-number">请输入数字：</label>
-    <input type="number" id="input-number" required>
-    <button type="submit">拆分</button>
+    <label for="request-number">拆分数：
+        <input type="number" id="request-number" required>
+    </label>
+    <label for="parent-split-amount">拆分个数：
+        <input type="number" id="parent-split-amount" required>
+    </label>
+    <button type="submit" id="split-button">拆分</button>
 </form>
 <div id="result">
-    <h2>列表拆分数：</h2>
-    <ul id="list-split-numbers"></ul>
+    <h2>拆分数：</h2>
+    <ul id="request-split-number"></ul>
     <h2>子拆分数：</h2>
-    <ul id="list-child-numbers"></ul>
+    <ul id="parent-split-number"></ul>
 </div>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $(document).ready(function () {
         $("#split-form").on("submit", function (e) {
             e.preventDefault();
-            let requestNumber = parseInt($("#input-number").val());
-            if (isNaN(requestNumber)) {
+            let requestNumber = parseInt($("#request-number").val());
+            let parentSplitAmount = parseInt($("#parent-split-amount").val());
+            if (isNaN(requestNumber) || isNaN(parentSplitAmount)) {
                 alert("请输入有效的数字");
                 return;
             }
             let data = {
                 requestNumber: requestNumber,
-                parentSplitAmount: 3,
-                sonSplitAmount: 4,
+                parentSplitAmount: parentSplitAmount,
             };
-            console.log(2324323)
-            console.log(data);
-            console.log(2324323)
             $.ajax({
                 url: "http://localhost:8081/split/sum/list2obj",
                 method: "POST",
@@ -46,15 +57,15 @@
                         var requestNumber = response.DATA.requestNumber;
                         var parentNumberList = response.DATA.parentNumberList;
 
-                        $("#list-split-numbers").text(requestNumber);
-                        $("#list-child-numbers").empty();
+                        $("#request-split-number").text(requestNumber);
+                        $("#parent-split-number").empty();
                         parentNumberList.forEach(function (parentNumber) {
-                            $("#list-child-numbers").append(
+                            $("#parent-split-number").append(
                                 `<li>${parentNumber}</li>`
                             );
                         });
                     } else {
-                        alert("服务器返回错误：" + response.ERROR);
+                        alert("服务器返回错误：" + response.MSG);
                     }
                 },
                 error: function (xhr, textStatus, errorThrown) {
