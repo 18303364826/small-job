@@ -11,6 +11,7 @@ import javax.annotation.Resource;
 
 /**
  * 数字计算controller
+ *
  * @author Administrator
  */
 @RestController
@@ -40,5 +41,16 @@ public class FigureSplitSumController {
     @PostMapping("/list2obj")
     public Object list2obj(FigureSplitSum figureSplitSum) {
         return figureSplitSumService.list2obj(figureSplitSum);
+    }
+
+    /**
+     * 数字拆分新需求
+     *
+     * @param figureSplitSum 入参
+     * @return 结果
+     */
+    @PostMapping("/list3obj")
+    public Object list3obj(FigureSplitSum figureSplitSum) {
+        return figureSplitSumService.list3obj(figureSplitSum);
     }
 }

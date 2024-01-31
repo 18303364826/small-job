@@ -3,6 +3,7 @@ package cn.split.pojo;
 import lombok.*;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * 请求体
@@ -32,5 +33,7 @@ public class FigureSplitSum implements Serializable {
      * 子拆分数
      */
     private Integer sonSplitAmount;
+
+    private List<Integer> requestNumberList;
 
 }
