@@ -6,19 +6,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         #split-button {
-            display: inline-block;
+            /*display: inline-block;*/
             padding: 5px 10px;
             background-color: #409eff;
             color: #fff;
             text-align: center;
             border-radius: 20px;
             cursor: pointer;
+            display: block;
+            margin-right: 10px; /* 为了使输入框靠左对齐 */
+            width: 100px; /* 可以根据需要调整宽度 */
+        }
+
+        /* 样式重置 */
+        form {
+            margin: 0;
+            padding: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="number"] {
+            width: 100px; /* 可以根据需要调整宽度 */
+            margin-right: 10px; /* 为了使输入框靠左对齐 */
+        }
+
+        #request-number, #parent-split-amount {
+            width: 100px; /* 可以根据需要调整宽度 */
         }
     </style>
 </head>
 <body>
 <form id="split-form">
-    <label for="request-number">拆分数：
+    <label for="request-number">待拆分数：
         <input type="number" id="request-number" required>
     </label>
     <label for="parent-split-amount">拆分个数：
@@ -48,6 +71,7 @@
                 parentSplitAmount: parentSplitAmount,
             };
             $.ajax({
+                // url: "https://5468v7r942.zicp.fun/split/sum/list2obj",
                 url: "http://localhost:8081/split/sum/list2obj",
                 method: "POST",
                 data: data,
