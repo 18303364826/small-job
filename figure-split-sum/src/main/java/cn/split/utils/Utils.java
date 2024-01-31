@@ -58,26 +58,26 @@ public class Utils {
         throw new RuntimeException("Exceeded maximum attempts to generate a valid random split.");
     }
 
-    public static List<Integer> splitNumber(int sum, int total) {
-        if (total <= 0 || sum <= 0) {
+    public static List<Integer> splitNumber(int parentNumber, int sonSplitAmount) {
+        if (sonSplitAmount <= 0 || parentNumber <= 0) {
             throw new IllegalArgumentException("Invalid parameters: Total should be positive and exactly 2 for this problem.");
         }
 
         Random random = new Random();
         List<Integer> sonList = new ArrayList<>();
         // 随机生成第一个非零整数
-        int firstNumber = Math.abs(random.nextInt(sum / 2 + 1));
+        int firstNumber = Math.abs(random.nextInt(parentNumber / 2 + 1));
         sonList.add(firstNumber);
 
         // 计算第二个数，确保两者之和为负且绝对值等于sum
-        int secondNumber = -sum + firstNumber;
+        int secondNumber = -parentNumber + firstNumber;
         sonList.add(secondNumber);
 
         // 随机决定第三个数的正负，但必须与前两个数不同以避免连续或重复
         boolean isNegativeThird = random.nextBoolean();
-        int thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(sum / 4 + 1)) : Math.abs(random.nextInt(sum / 4 + 1));
+        int thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(parentNumber / 4 + 1)) : Math.abs(random.nextInt(parentNumber / 4 + 1));
         while (thirdNumber == 0 || thirdNumber == firstNumber || thirdNumber == -secondNumber) {
-            thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(sum / 4 + 1)) : Math.abs(random.nextInt(sum / 4 + 1));
+            thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(parentNumber / 4 + 1)) : Math.abs(random.nextInt(parentNumber / 4 + 1));
         }
         sonList.add(thirdNumber);
 
@@ -95,6 +95,6 @@ public class Utils {
 
     public static boolean isValid(List<Integer> sonList, int parentNumber, int sonSplitAmount) {
         int sum = sonList.stream().mapToInt(Integer::intValue).sum();
-        return /*sonList.size() == sonSplitAmount &&*/ sum < 0 && Math.abs(sum) == parentNumber && !sonList.contains(0);
+        return sonList.size() == sonSplitAmount && sum < 0 && Math.abs(sum) == parentNumber && !sonList.contains(0);
     }
 }
