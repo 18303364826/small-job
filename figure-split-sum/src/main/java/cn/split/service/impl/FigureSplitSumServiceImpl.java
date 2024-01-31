@@ -39,7 +39,7 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
             logger.error("无效参数：parentSplitAmount:{} 应为正数且小于或等于 requestNumber:{}", parentSplitAmount, requestNumber);
             return ResultObject.wrapError("当前数据无法拆分，请更换拆分个数或增大拆分数或减小子拆分数");
         }
-        List<Integer> parentNumberList = null;
+        List<Integer> parentNumberList;
         try {
             parentNumberList = Utils.generateRandomSplits(requestNumber, parentSplitAmount, sonSplitAmount, 100);
             logger.info("第一次拆分集合randomSplits:{}", parentNumberList);
@@ -52,14 +52,14 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
         for (Integer parentNumber : parentNumberList) {
             // 初始化响应体
             ResponseBody responseBody = new ResponseBody();
-            List<Integer> sonList = Utils.getSonList(parentNumber, sonSplitAmount);
+            List<Integer> sonNumberList = Utils.getSonList(parentNumber, sonSplitAmount);
             responseBody.setRequestNumber(requestNumber);
             responseBody.setParentNumber(parentNumber);
-            responseBody.setSonNumberList(sonList);
+            responseBody.setSonNumberList(sonNumberList);
             responseBodyList.add(responseBody);
             System.err.println("----------------------------------");
             System.err.println("parentNumber = " + parentNumber);
-            System.err.println("sonList = " + sonList);
+            System.err.println("sonList = " + sonNumberList);
             System.err.println("----------------------------------");
         }
         return ResultObject.wrapData(responseBodyList);

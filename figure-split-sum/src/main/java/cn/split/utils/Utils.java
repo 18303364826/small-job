@@ -1,5 +1,7 @@
 package cn.split.utils;
 
+import cn.hutool.core.util.NumberUtil;
+import cn.hutool.core.util.RandomUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,6 +16,7 @@ public class Utils {
     private static final Logger logger = LoggerFactory.getLogger(Utils.class);
 
     private static final Random RANDOM = new Random();
+
     /**
      * 获取随机数集合
      *
@@ -63,43 +66,54 @@ public class Utils {
         throw new RuntimeException("Exceeded maximum attempts to generate a valid random split.");
     }
 
-    public static List<Integer> splitNumber(int parentNumber, int sonSplitAmount) {
-        if (sonSplitAmount <= 0 || parentNumber <= 0) {
-            throw new IllegalArgumentException("Invalid parameters: Total should be positive and exactly 2 for this problem.");
-        }
 
-        Random random = new Random();
-        List<Integer> sonList = new ArrayList<>();
-        // 随机生成第一个非零整数
-        int firstNumber = Math.abs(random.nextInt(parentNumber / 2 + 1));
-        sonList.add(firstNumber);
-
-        // 计算第二个数，确保两者之和为负且绝对值等于sum
-        int secondNumber = -parentNumber + firstNumber;
-        sonList.add(secondNumber);
-        logger.info("firstNumber1:{},secondNumber1:{}", firstNumber, secondNumber);
-        // 随机决定第三个数的正负，但必须与前两个数不同以避免连续或重复
-        boolean isNegativeThird = random.nextBoolean();
-        int thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(parentNumber / 4 + 1)) : Math.abs(random.nextInt(parentNumber / 4 + 1));
-        while (thirdNumber == 0 || thirdNumber == firstNumber || thirdNumber == -secondNumber) {
-            thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(parentNumber / 4 + 1)) : Math.abs(random.nextInt(parentNumber / 4 + 1));
-        }
-        sonList.add(thirdNumber);
-        logger.info("firstNumber:{},secondNumber:{},thirdNumber:{}", firstNumber, secondNumber, thirdNumber);
-        return sonList;
+    public static boolean isValid(List<Integer> sonList, int parentNumber, int sonSplitAmount) {
+        int sum = sonList.stream().mapToInt(Integer::intValue).sum();
+        return sonList.size() == sonSplitAmount && sum < 0 && Math.abs(sum) == parentNumber && !sonList.contains(0);
     }
 
     public static List<Integer> getSonList(int parentNumber, int sonSplitAmount) {
         List<Integer> sonList;
         do {
-            sonList = splitNumber(parentNumber, sonSplitAmount);
-            System.err.println("sonList.size() = " + sonList.size());
+            sonList = Utils.splitNumber(parentNumber, sonSplitAmount);
         } while (!isValid(sonList, parentNumber, sonSplitAmount));
+        System.err.println("sonList.size() = " + sonList.size());
+        System.out.println("sonListSum(sonList) = " + sonListSum(sonList));
         return sonList;
     }
 
-    public static boolean isValid(List<Integer> sonList, int parentNumber, int sonSplitAmount) {
-        int sum = sonList.stream().mapToInt(Integer::intValue).sum();
-        return sonList.size() == sonSplitAmount && sum < 0 && Math.abs(sum) == parentNumber && !sonList.contains(0);
+    private static List<Integer> splitNumber(int parentNumber, int sonSplitAmount) {
+        List<Integer> sonList = new ArrayList<>();
+        //随机数
+        int randomNum;
+        //未处理的数
+        for (int i = 0; i < sonSplitAmount; i++) {
+            randomNum = RandomUtil.randomInt(1, parentNumber / 2);
+            int sonListSize = sonList.size();
+            //检查是否为偶数
+            if (NumberUtil.isEven(sonListSize)) {
+                randomNum = -randomNum;
+            }
+            if (sonSplitAmount - sonListSize == 1) {
+                int sonListSum = sonListSum(sonList);
+                // 负数与否
+                boolean negate = String.valueOf(sonListSum).startsWith("-");
+                if (negate) {
+                    randomNum = -(parentNumber + sonListSum);
+                } else {
+                    randomNum = -(parentNumber + sonListSum);
+                }
+                logger.info("sonListSum: {}", sonListSum);
+            }
+            logger.info("sonListSize:{}", sonListSize);
+            logger.info("i:{}", i);
+            sonList.add(randomNum);
+        }
+        System.out.println("sonList = " + sonList);
+        return sonList;
+    }
+
+    public static int sonListSum(List<Integer> sonList) {
+        return sonList.stream().mapToInt(Integer::intValue).sum();
     }
 }

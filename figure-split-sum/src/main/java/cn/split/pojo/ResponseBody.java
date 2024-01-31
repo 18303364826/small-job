@@ -7,6 +7,7 @@ import java.util.List;
 
 /**
  * 响应体
+ *
  * @author Administrator
  */
 @Setter
@@ -18,6 +19,9 @@ public class ResponseBody {
      */
     private Integer requestNumber;
 
+    /**
+     * 父级拆分数
+     */
     private Integer parentNumber;
 
     /**
