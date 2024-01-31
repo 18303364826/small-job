@@ -71,9 +71,7 @@
     <button type="submit" id="split-button">拆分</button>
 </form>
 <div id="result">
-    <h2>拆分数：</h2>
     <ul id="request-split-number"></ul>
-    <h2>子拆分数：</h2>
     <ul id="parent-split-number"></ul>
 </div>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -94,8 +92,12 @@
         $(document).ready(function () {
             $("#split-form").on("submit", function (e) {
                 e.preventDefault();
-                let requestNumber = parseInt($("#request-number").val());
                 let parentSplitAmount = parseInt($("#parent-split-amount").val());
+                if (isNaN(parentSplitAmount)) {
+                    alert("请输入有效的数字");
+                    return;
+                }
+
                 const requestNumberList = $(".request-number-input").map(function () {
                     const value = parseInt(this.value);
                     if (isNaN(value) || !value.toString().endsWith("0") || value <= 0) {
@@ -104,44 +106,35 @@
                     }
                     return value;
                 }).get();
-                console.log(2324)
-                console.log(requestNumberList);
-                console.log(2324)
-                if (isNaN(requestNumber) || isNaN(parentSplitAmount)) {
-                    alert("请输入有效的数字");
-                    return;
-                }
-                if (!requestNumber.toString().endsWith("0")) {
-                    alert("请输入以0结尾的数字");
-                    return;
-                }
 
-                if (requestNumber <= 0) {
-                    alert("请输入正整数");
+                if (!requestNumberList.length) {
+                    alert("至少提供一个待拆分数");
                     return;
                 }
                 let data = {
-                    requestNumber: requestNumber,
+                    requestNumberList: requestNumberList,
                     parentSplitAmount: parentSplitAmount,
                 };
+                console.log(3242342)
+                console.log(data);
+                console.log(3242342)
                 $.ajax({
-                    // url: "https://5468v7r942.zicp.fun/split/sum/list2obj",
+                    url: "https://5468v7r942.zicp.fun/split/sum/list3obj",
                     // url: "http://121.41.113.237:8081/split/sum/list2obj",
-                    url: "http://localhost:8081/split/sum/list2obj",
+                    // url: "http://localhost:8081/split/sum/list3obj  ",
                     method: "POST",
                     data: data,
                     // contentType: "application/json",
                     success: function (response) {
                         if (response.STATUS === "OK") {
-                            var requestNumber = response.DATA.requestNumber;
-                            var parentNumberList = response.DATA.parentNumberList;
-
-                            $("#request-split-number").text(requestNumber);
-                            $("#parent-split-number").empty();
-                            parentNumberList.forEach(function (parentNumber) {
-                                $("#parent-split-number").append(
-                                    `<li>${parentNumber}</li>`
-                                );
+                            response.DATA.forEach(function (item, index) {
+                                const listItem = `
+                                <li>
+                                    待拆分数：${item.requestNumber}
+                                    子拆分数：${item.parentNumberList.map(num => `<span>${num}</span>`).join(', ')}
+                                </li>
+                            `;
+                                $("#parent-split-number").append(listItem);
                             });
                         } else {
                             alert("服务器返回错误：" + response.MSG);
