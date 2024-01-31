@@ -66,13 +66,22 @@
                 alert("请输入有效的数字");
                 return;
             }
+            if (!requestNumber.toString().endsWith("0")) {
+                alert("请输入以0结尾的数字");
+                return;
+            }
+
+            if (requestNumber <= 0) {
+                alert("请输入正整数");
+                return;
+            }
             let data = {
                 requestNumber: requestNumber,
                 parentSplitAmount: parentSplitAmount,
             };
             $.ajax({
-                // url: "https://5468v7r942.zicp.fun/split/sum/list2obj",
-                url: "http://localhost:8081/split/sum/list2obj",
+                url: "https://5468v7r942.zicp.fun/split/sum/list2obj",
+                // url: "http://localhost:8081/split/sum/list2obj",
                 method: "POST",
                 data: data,
                 // contentType: "application/json",
