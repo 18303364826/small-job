@@ -7,7 +7,7 @@
     <style>
         #split-button {
             /*display: inline-block;*/
-            padding: 5px 10px;
+            padding: 3px 8px;
             background-color: #409eff;
             color: #fff;
             text-align: center;
@@ -15,7 +15,21 @@
             cursor: pointer;
             display: block;
             margin-right: 10px; /* 为了使输入框靠左对齐 */
-            width: 100px; /* 可以根据需要调整宽度 */
+            width: 60px; /* 可以根据需要调整宽度 */
+            height: 30px;
+        }
+        #add-request-number {
+            /*display: inline-block;*/
+            padding: 3px 8px;
+            background-color: #409eff;
+            color: #fff;
+            text-align: center;
+            border-radius: 20px;
+            cursor: pointer;
+            display: block;
+            margin-right: 10px; /* 为了使输入框靠左对齐 */
+            width: 60px; /* 可以根据需要调整宽度 */
+            height: 30px;
         }
 
         /* 样式重置 */
@@ -41,9 +55,16 @@
 </head>
 <body>
 <form id="split-form">
-    <label for="request-number">待拆分数：
-        <input type="number" id="request-number" required>
-    </label>
+    <div id="request-number-container">
+        <div class="number-input-group" style="display: flex; justify-content: flex-start;">
+            <label for="request-number-0">待拆分数：
+                <input type="number" class="request-number-input" id="request-number-0" required>
+            </label>
+            <button type="button" id="add-request-number">添加</button>
+            <!-- 添加删除按钮可以简化示例，实际应用中可能需要确认操作 -->
+            <!-- <button class="remove-request-button">-</button> -->
+        </div>
+    </div>
     <label for="parent-split-amount">拆分个数：
         <input type="number" id="parent-split-amount" required>
     </label>
@@ -58,53 +79,78 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $(document).ready(function () {
-        $("#split-form").on("submit", function (e) {
-            e.preventDefault();
-            let requestNumber = parseInt($("#request-number").val());
-            let parentSplitAmount = parseInt($("#parent-split-amount").val());
-            if (isNaN(requestNumber) || isNaN(parentSplitAmount)) {
-                alert("请输入有效的数字");
-                return;
-            }
-            if (!requestNumber.toString().endsWith("0")) {
-                alert("请输入以0结尾的数字");
-                return;
-            }
-
-            if (requestNumber <= 0) {
-                alert("请输入正整数");
-                return;
-            }
-            let data = {
-                requestNumber: requestNumber,
-                parentSplitAmount: parentSplitAmount,
-            };
-            $.ajax({
-                // url: "https://5468v7r942.zicp.fun/split/sum/list2obj",
-                // url: "http://121.41.113.237:8081/split/sum/list2obj",
-                url: "http://localhost:8081/split/sum/list2obj",
-                method: "POST",
-                data: data,
-                // contentType: "application/json",
-                success: function (response) {
-                    if (response.STATUS === "OK") {
-                        var requestNumber = response.DATA.requestNumber;
-                        var parentNumberList = response.DATA.parentNumberList;
-
-                        $("#request-split-number").text(requestNumber);
-                        $("#parent-split-number").empty();
-                        parentNumberList.forEach(function (parentNumber) {
-                            $("#parent-split-number").append(
-                                `<li>${parentNumber}</li>`
-                            );
-                        });
-                    } else {
-                        alert("服务器返回错误：" + response.MSG);
+        // 新增一行待拆分数输入
+        $("#add-request-number").on("click", function () {
+            let inputGroup = `
+                <div class="number-input-group">
+                    <label for="request-number-${$(".request-number-input").length}">
+                        待拆分数：
+                        <input type="number" class="request-number-input" id="request-number-${$(".request-number-input").length}" required>
+                    </label>
+                </div>
+            `;
+            $("#request-number-container").append(inputGroup);
+        });
+        $(document).ready(function () {
+            $("#split-form").on("submit", function (e) {
+                e.preventDefault();
+                let requestNumber = parseInt($("#request-number").val());
+                let parentSplitAmount = parseInt($("#parent-split-amount").val());
+                const requestNumberList = $(".request-number-input").map(function () {
+                    const value = parseInt(this.value);
+                    if (isNaN(value) || !value.toString().endsWith("0") || value <= 0) {
+                        alert("每个待拆分数必须是正整数且以0结尾");
+                        return null;
                     }
-                },
-                error: function (xhr, textStatus, errorThrown) {
-                    alert("请求失败：" + xhr.responseText || textStatus);
+                    return value;
+                }).get();
+                console.log(2324)
+                console.log(requestNumberList);
+                console.log(2324)
+                if (isNaN(requestNumber) || isNaN(parentSplitAmount)) {
+                    alert("请输入有效的数字");
+                    return;
                 }
+                if (!requestNumber.toString().endsWith("0")) {
+                    alert("请输入以0结尾的数字");
+                    return;
+                }
+
+                if (requestNumber <= 0) {
+                    alert("请输入正整数");
+                    return;
+                }
+                let data = {
+                    requestNumber: requestNumber,
+                    parentSplitAmount: parentSplitAmount,
+                };
+                $.ajax({
+                    // url: "https://5468v7r942.zicp.fun/split/sum/list2obj",
+                    // url: "http://121.41.113.237:8081/split/sum/list2obj",
+                    url: "http://localhost:8081/split/sum/list2obj",
+                    method: "POST",
+                    data: data,
+                    // contentType: "application/json",
+                    success: function (response) {
+                        if (response.STATUS === "OK") {
+                            var requestNumber = response.DATA.requestNumber;
+                            var parentNumberList = response.DATA.parentNumberList;
+
+                            $("#request-split-number").text(requestNumber);
+                            $("#parent-split-number").empty();
+                            parentNumberList.forEach(function (parentNumber) {
+                                $("#parent-split-number").append(
+                                    `<li>${parentNumber}</li>`
+                                );
+                            });
+                        } else {
+                            alert("服务器返回错误：" + response.MSG);
+                        }
+                    },
+                    error: function (xhr, textStatus, errorThrown) {
+                        alert("请求失败：" + xhr.responseText || textStatus);
+                    }
+                });
             });
         });
     });

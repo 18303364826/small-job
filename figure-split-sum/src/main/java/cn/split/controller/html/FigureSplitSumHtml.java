@@ -24,7 +24,7 @@ public class FigureSplitSumHtml {
     @GetMapping("/list2")
     public ModelAndView splitSumList2() {
         ModelAndView modelAndView = new ModelAndView();
-        modelAndView.setViewName("/views/splitsum.html");
+        modelAndView.setViewName("/views/splitsum2.html");
         return modelAndView;
     }
 }
