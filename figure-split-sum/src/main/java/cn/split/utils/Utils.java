@@ -1,5 +1,8 @@
 package cn.split.utils;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -8,7 +11,9 @@ import java.util.Random;
  * @author Administrator
  */
 public class Utils {
+    private static final Logger logger = LoggerFactory.getLogger(Utils.class);
 
+    private static final Random RANDOM = new Random();
     /**
      * 获取随机数集合
      *
@@ -72,7 +77,7 @@ public class Utils {
         // 计算第二个数，确保两者之和为负且绝对值等于sum
         int secondNumber = -parentNumber + firstNumber;
         sonList.add(secondNumber);
-
+        logger.info("firstNumber1:{},secondNumber1:{}", firstNumber, secondNumber);
         // 随机决定第三个数的正负，但必须与前两个数不同以避免连续或重复
         boolean isNegativeThird = random.nextBoolean();
         int thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(parentNumber / 4 + 1)) : Math.abs(random.nextInt(parentNumber / 4 + 1));
@@ -80,7 +85,7 @@ public class Utils {
             thirdNumber = isNegativeThird ? -Math.abs(random.nextInt(parentNumber / 4 + 1)) : Math.abs(random.nextInt(parentNumber / 4 + 1));
         }
         sonList.add(thirdNumber);
-
+        logger.info("firstNumber:{},secondNumber:{},thirdNumber:{}", firstNumber, secondNumber, thirdNumber);
         return sonList;
     }
 
