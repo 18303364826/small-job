@@ -52,8 +52,7 @@ public class Utils {
 
                 // Check if the generated sequence satisfies the conditions
                 if (/*splits.stream().noneMatch(split -> split < sonSplitNumber)
-                        && */splits.stream().mapToLong(Integer::longValue).sum() == total
-                        && splits.size() == count) {
+                        && */splits.stream().mapToLong(Integer::longValue).sum() == total && splits.size() == count) {
                     // Conditions met, so return the result
                     return splits;
                 }
@@ -117,5 +116,41 @@ public class Utils {
 
     public static int sonListSum(List<Integer> sonList) {
         return sonList.stream().mapToInt(Integer::intValue).sum();
+    }
+
+
+    public static List<Integer> splitNumber1(int requestNumber, int parentSplitAmount) {
+        List<Integer> parentNumberList = new ArrayList<>();
+        Random random = new Random();
+
+        // 确保requestNumber的最后一位是0
+        requestNumber -= requestNumber % 10;
+
+        // 拆分数字，保证累加和等于requestNumber
+        for (int i = 0; i < parentSplitAmount - 1; i++) {
+            int randomNumber = random.nextInt(requestNumber / (parentSplitAmount - i - 1) / 10) + 1;
+            // 确保拆分出的数字最后一位为0
+            parentNumberList.add(randomNumber * 10);
+            requestNumber -= randomNumber * 10;
+        }
+        // 最后一个数字直接取剩余的requestNumber
+        parentNumberList.add(requestNumber);
+
+        return parentNumberList;
+    }
+
+    public static void main(String[] args) {
+        int requestNumber = 9990;
+        int parentSplitAmount = 600;
+
+        List<Integer> parentNumberList = splitNumber1(requestNumber, parentSplitAmount);
+
+        // 打印结果
+        System.out.println("拆分后的数字列表：" + parentNumberList);
+        System.out.println("拆分后的数字累加和：" + parentNumberList.stream().mapToInt(Integer::intValue).sum());
+
+        // 检查最后一位是否为0
+        boolean allEndWithZero = parentNumberList.stream().allMatch(num -> num % 10 == 0);
+        System.out.println("所有元素最后一位是否为0：" + allEndWithZero);
     }
 }

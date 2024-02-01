@@ -14,14 +14,14 @@ import org.springframework.web.servlet.ModelAndView;
 @RequestMapping("/split/html")
 public class FigureSplitSumHtml {
 
-    @GetMapping("/list")
+    @GetMapping("/list1")
     public ModelAndView splitSumList() {
         ModelAndView modelAndView = new ModelAndView();
         modelAndView.setViewName("/views/splitsum.html");
         return modelAndView;
     }
 
-    @GetMapping("/list2")
+    @GetMapping("/list")
     public ModelAndView splitSumList2() {
         ModelAndView modelAndView = new ModelAndView();
         modelAndView.setViewName("/views/splitsum2.html");

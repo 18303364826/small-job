@@ -122,15 +122,15 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
         int parentSplitAmount = figureSplitSum.getParentSplitAmount();
         List<ResponseBody2> responseBody2List = new ArrayList<>();
         for (Integer requestNumber : requestNumberList) {
-            int tempNum = requestNumber / 10;
-            if (parentSplitAmount <= 0 || requestNumber < parentSplitAmount || tempNum < parentSplitAmount) {
-                logger.error("无效参数：parentSplitAmount:{} 应为正数且小于或等于 requestNumber:{}", parentSplitAmount, requestNumber);
-                return ResultObject.wrapError("当前数据无法拆分，请减少拆分个数或增大拆分数");
-            }
             List<Integer> parentNumberList;
             try {
-                parentNumberList = Utils.generateRandomSplits(requestNumber / 10, parentSplitAmount, 0, 100);
-                logger.info("第一次拆分集合randomSplits:{}", parentNumberList);
+                parentNumberList = Utils.splitNumber1(requestNumber, parentSplitAmount);
+                boolean allEndWithZero = parentNumberList.stream().allMatch(num -> num % 10 == 0);
+                // 打印结果
+                logger.info("拆分后的数字列表：{}", parentNumberList);
+                logger.info("拆分后的数字累加和：{},", parentNumberList.stream().mapToInt(Integer::intValue).sum());
+                // 检查最后一位是否为0
+                logger.info("所有元素最后一位是否为0：{}", allEndWithZero);
             } catch (Exception e) {
                 e.printStackTrace();
                 logger.error("异常：{}", "递归异常");
@@ -141,7 +141,6 @@ public class FigureSplitSumServiceImpl implements FigureSplitSumService {
             res2.setRequestNumber(requestNumber);
             Random random = new Random();
             for (int i = 0; i < parentNumberList.size(); i++) {
-                parentNumberList.set(i, parentNumberList.get(i) * 10);
                 // 随机决定是否改变当前元素的符号
                 if (random.nextBoolean()) {
                     parentNumberList.set(i, -parentNumberList.get(i));
