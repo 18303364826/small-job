@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         #split-button {
-            /*display: inline-block;*/
             padding: 3px 8px;
             background-color: #409eff;
             color: #fff;
@@ -14,12 +13,11 @@
             border-radius: 20px;
             cursor: pointer;
             display: block;
-            margin-right: 10px; /* 为了使输入框靠左对齐 */
-            width: 60px; /* 可以根据需要调整宽度 */
+            margin-right: 10px;
+            width: 60px;
             height: 30px;
         }
         #add-request-number {
-            /*display: inline-block;*/
             padding: 3px 8px;
             background-color: #409eff;
             color: #fff;
@@ -27,29 +25,42 @@
             border-radius: 20px;
             cursor: pointer;
             display: block;
-            margin-right: 10px; /* 为了使输入框靠左对齐 */
-            width: 60px; /* 可以根据需要调整宽度 */
+            margin-right: 10px;
+            width: 60px;
             height: 30px;
         }
 
-        /* 样式重置 */
-        form {
-            margin: 0;
-            padding: 0;
-        }
-
-        label {
+        #delete-request-number {
+            padding: 3px 8px;
+            background-color: #b63a3a;
+            color: #fff;
+            text-align: center;
+            border-radius: 20px;
+            cursor: pointer;
             display: block;
+            margin-right: 10px;
+            width: 60px;
+            height: 30px;
+        }
+
+        /* Additional styles for result layout */
+        #result {
+            margin-top: 20px;
+        }
+
+        .result-item {
+            background-color: #f0f0f0;
             margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
         }
 
-        input[type="number"] {
-            width: 100px; /* 可以根据需要调整宽度 */
-            margin-right: 10px; /* 为了使输入框靠左对齐 */
-        }
-
-        #request-number, #parent-split-amount {
-            width: 100px; /* 可以根据需要调整宽度 */
+        .result-item span {
+            margin-right: 5px;
+            padding: 5px;
+            background-color: #409eff;
+            color: #fff;
+            border-radius: 5px;
         }
     </style>
 </head>
@@ -61,8 +72,6 @@
                 <input type="number" class="request-number-input" id="request-number-0" required>
             </label>
             <button type="button" id="add-request-number">添加</button>
-            <!-- 添加删除按钮可以简化示例，实际应用中可能需要确认操作 -->
-            <!-- <button class="remove-request-button">-</button> -->
         </div>
     </div>
     <label for="parent-split-amount">拆分个数：
@@ -71,79 +80,94 @@
     <button type="submit" id="split-button">拆分</button>
 </form>
 <div id="result">
-    <ul id="request-split-number"></ul>
-    <ul id="parent-split-number"></ul>
+    <!-- Result will be appended here -->
 </div>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $(document).ready(function () {
-        // 新增一行待拆分数输入
         $("#add-request-number").on("click", function () {
+            if ($(".request-number-input").length >= 10) {
+                alert("最多只能添加10个待拆分数输入框");
+                return;
+            }
+
             let inputGroup = `
-                <div class="number-input-group">
+                <div class="number-input-group" style="display: flex; justify-content: flex-start;">
                     <label for="request-number-${$(".request-number-input").length}">
                         待拆分数：
                         <input type="number" class="request-number-input" id="request-number-${$(".request-number-input").length}" required>
                     </label>
+                    <button type="button" class="delete-request-number" id="delete-request-number">删除</button>
                 </div>
             `;
             $("#request-number-container").append(inputGroup);
+            updateRemoveButtons();
         });
-        $(document).ready(function () {
-            $("#split-form").on("submit", function (e) {
-                e.preventDefault();
-                let parentSplitAmount = parseInt($("#parent-split-amount").val());
-                if (isNaN(parentSplitAmount)) {
-                    alert("请输入有效的数字");
-                    return;
-                }
 
-                const requestNumberList = $(".request-number-input").map(function () {
-                    const value = parseInt(this.value);
-                    if (isNaN(value) || !value.toString().endsWith("0") || value <= 0) {
-                        alert("每个待拆分数必须是正整数且以0结尾");
-                        return null;
-                    }
-                    return value;
-                }).get();
+        $("#request-number-container").on("click", ".delete-request-number", function () {
+            $(this).parent().remove();
+            updateRemoveButtons();
+        });
 
-                if (!requestNumberList.length) {
-                    alert("至少提供一个待拆分数");
-                    return;
+        function updateRemoveButtons() {
+            $(".delete-request-number").toggle($(".request-number-input").length > 1);
+        }
+
+        $("#split-form").on("submit", function (e) {
+            e.preventDefault();
+
+            // Clear previous results
+            $("#result").empty();
+
+            let parentSplitAmount = parseInt($("#parent-split-amount").val());
+            if (isNaN(parentSplitAmount)) {
+                alert("请输入有效的数字");
+                return;
+            }
+
+            const requestNumberList = $(".request-number-input").map(function () {
+                const value = parseInt(this.value);
+                if (isNaN(value) || !value.toString().endsWith("0") || value <= 0) {
+                    alert("每个待拆分数必须是正整数且以0结尾");
+                    return null;
                 }
-                let data = {
-                    requestNumberList: requestNumberList,
-                    parentSplitAmount: parentSplitAmount,
-                };
-                console.log(3242342)
-                console.log(data);
-                console.log(3242342)
-                $.ajax({
-                    url: "https://5468v7r942.zicp.fun/split/sum/list3obj",
-                    // url: "http://121.41.113.237:8081/split/sum/list2obj",
-                    // url: "http://localhost:8081/split/sum/list3obj  ",
-                    method: "POST",
-                    data: data,
-                    // contentType: "application/json",
-                    success: function (response) {
-                        if (response.STATUS === "OK") {
-                            response.DATA.forEach(function (item, index) {
-                                const listItem = `
-                                <li>
-                                    待拆分数：${item.requestNumber}
-                                    子拆分数：${item.parentNumberList.map(num => `<span>${num}</span>`).join(', ')}
-                                </li>
+                return value;
+            }).get();
+
+            if (!requestNumberList.length) {
+                alert("至少提供一个待拆分数");
+                return;
+            }
+
+            let data = {
+                requestNumberList: requestNumberList,
+                parentSplitAmount: parentSplitAmount,
+            };
+
+            $.ajax({
+                url: "https://5468v7r942.zicp.fun/split/sum/list3obj",
+                // url: "http://121.41.113.237:8081/split/sum/list2obj",
+                // url: "http://localhost:8081/split/sum/list3obj  ",
+                method: "POST",
+                data: data,
+                success: function (response) {
+                    if (response.STATUS === "OK") {
+                        response.DATA.forEach(function (item, index) {
+                            const listItem = `
+                                <div class="result-item">
+                                    <p>待拆分数：${item.requestNumber}</p>
+                                    <p>子拆分数：${item.parentNumberList.map(num => `<span>${num}</span>`).join(', ')}</p>
+                                </div>
                             `;
-                                $("#parent-split-number").append(listItem);
-                            });
-                        } else {
-                            alert("服务器返回错误：" + response.MSG);
-                        }
-                    },
-                    error: function (xhr, textStatus, errorThrown) {
-                        alert("请求失败：" + xhr.responseText || textStatus);
+                            $("#result").append(listItem);
+                        });
+                    } else {
+                        alert("服务器返回错误：" + response.MSG);
                     }
-                });
+                },
+                error: function (xhr, textStatus, errorThrown) {
+                    alert("请求失败：" + xhr.responseText || textStatus);
+                }
             });
         });
     });
