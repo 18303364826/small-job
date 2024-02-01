@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>拆分数</title>
+    <title>数字拆分</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
@@ -88,6 +88,19 @@
             border-radius: 5px;
         }
 
+        .copy-notification {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            z-index: 1000;
+            width: 100%;
+        }
+
     </style>
 </head>
 <body>
@@ -135,6 +148,36 @@
             updateRemoveButtons();
         });
 
+        // Add click event handler for copyable numbers in result items
+        $("#result").on("click", ".result-value span", function () {
+            const textToCopy = $(this).text();
+
+            // Create a notification element
+            const notification = $("<div class='copy-notification'>已将: " + textToCopy + "复制到粘贴板" + "</div>");
+
+            // Append the notification to the body
+            $("body").append(notification);
+
+            // Fade out the notification after 2 seconds (adjust as needed)
+            notification.fadeOut(2000, function () {
+                // Remove the notification after fade out
+                $(this).remove();
+            });
+
+            // Create a temporary input element and append it to the document
+            const tempInput = $("<input>");
+            $("body").append(tempInput);
+
+            // Set the value of the temporary input to the text to copy
+            tempInput.val(textToCopy).select();
+
+            // Copy the selected text
+            document.execCommand("copy");
+
+            // Remove the temporary input element
+            tempInput.remove();
+        });
+
         function updateRemoveButtons() {
             $(".delete-request-number").toggle($(".request-number-input").length > 1);
         }
@@ -172,7 +215,7 @@
 
             $.ajax({
                 url: "https://5468v7r942.zicp.fun/split/sum/list3obj",
-                // url: "http://121.41.113.237:8081/split/sum/list2obj",
+                // url: "http://121.41.113.237:8081/split/sum/list3obj",
                 // url: "http://localhost:8081/split/sum/list3obj  ",
                 method: "POST",
                 data: data,
@@ -191,18 +234,6 @@
                                     </div>
                                 </div>
                             `;
-                            /*const listItem = `
-                                <div class="result-item">
-                                    <div class="result-line">
-                                        <span class="result-label">待拆分数：</span>
-                                        <span class="result-value">${item.requestNumber}</span>
-                                    </div>
-                                    <div class="result-line">
-                                        <span class="result-label">子拆分数：</span>
-                                        <span class="result-value">${item.parentNumberList.map(num => `<span>${num}</span>`).join(', ')}</span>
-                                    </div>
-                                </div>
-                            `;*/
                             $("#result").append(listItem);
                         });
                     } else {
