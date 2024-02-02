@@ -3,7 +3,6 @@ package cn.split.controller;
 import cn.split.pojo.FigureSplitSum;
 import cn.split.service.FigureSplitSumService;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -22,35 +21,13 @@ public class FigureSplitSumController {
     private FigureSplitSumService figureSplitSumService;
 
     /**
-     * 获取拆分和列表
+     * 数字拆分
      *
-     * @param figureSplitSum 数字拆分请求体
+     * @param figureSplitSum 入参
      * @return 结果
      */
     @PostMapping("/list")
-    public Object splitSumList(@RequestBody FigureSplitSum figureSplitSum) {
+    public Object splitSum(FigureSplitSum figureSplitSum) {
         return figureSplitSumService.splitSum(figureSplitSum);
-    }
-
-    /**
-     * 数字拆分新需求
-     *
-     * @param figureSplitSum 入参
-     * @return 结果
-     */
-    @PostMapping("/list2obj")
-    public Object list2obj(FigureSplitSum figureSplitSum) {
-        return figureSplitSumService.list2obj(figureSplitSum);
-    }
-
-    /**
-     * 数字拆分新需求
-     *
-     * @param figureSplitSum 入参
-     * @return 结果
-     */
-    @PostMapping("/list3obj")
-    public Object list3obj(FigureSplitSum figureSplitSum) {
-        return figureSplitSumService.list3obj(figureSplitSum);
     }
 }

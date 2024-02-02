@@ -1,102 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>拆分数</title>
+    <title>数字拆分</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         #split-button {
-            /*display: inline-block;*/
-            padding: 5px 10px;
+            padding: 3px 8px;
             background-color: #409eff;
             color: #fff;
             text-align: center;
             border-radius: 20px;
             cursor: pointer;
             display: block;
-            margin-right: 10px; /* 为了使输入框靠左对齐 */
-            width: 100px; /* 可以根据需要调整宽度 */
+            margin-right: 10px;
+            width: 60px;
+            height: 30px;
         }
 
-        /* 样式重置 */
-        form {
-            margin: 0;
-            padding: 0;
-        }
-
-        label {
+        #add-request-number {
+            padding: 3px 8px;
+            background-color: #409eff;
+            color: #fff;
+            text-align: center;
+            border-radius: 20px;
+            cursor: pointer;
             display: block;
+            margin-right: 10px;
+            width: 60px;
+            height: 30px;
+        }
+
+        #delete-request-number {
+            padding: 3px 8px;
+            background-color: #b63a3a;
+            color: #fff;
+            text-align: center;
+            border-radius: 20px;
+            cursor: pointer;
+            display: block;
+            margin-right: 10px;
+            width: 60px;
+            height: 30px;
+        }
+
+        .result-item {
+            background-color: #f0f0f0;
+            margin-bottom: 20px; /* Adjust this value to control the space between result items */
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .result-line {
             margin-bottom: 10px;
         }
 
-        input[type="number"] {
-            width: 100px; /* 可以根据需要调整宽度 */
-            margin-right: 10px; /* 为了使输入框靠左对齐 */
+        .result-label {
+            font-weight: bold;
+            margin-right: 5px;
         }
 
-        #request-number, #parent-split-amount {
-            width: 100px; /* 可以根据需要调整宽度 */
+        .result-value {
+            color: #409eff;
+            /* Add any additional styling for result values */
         }
+
+        /* Add styling for the individual numbers in the parentNumberList */
+        .result-value span {
+            display: inline-block;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            padding: 5px;
+            background-color: #409eff;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        /* Add styling for negative values in parentNumberList */
+        .result-value .negative-value {
+            /*color: red;*/
+            display: inline-block;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            padding: 5px;
+            background-color: #e31a1a;
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        .copy-notification {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            z-index: 1000;
+            width: 100%;
+        }
+
     </style>
 </head>
 <body>
 <form id="split-form">
-    <label for="request-number">待拆分数：
-        <input type="number" id="request-number" required>
-    </label>
+    <div id="request-number-container">
+        <div class="number-input-group" style="display: flex; justify-content: flex-start;">
+            <label for="request-number-0">待拆分数：
+                <input type="number" class="request-number-input" id="request-number-0" required>
+            </label>
+            <button type="button" id="add-request-number">添加</button>
+        </div>
+    </div>
     <label for="parent-split-amount">拆分个数：
         <input type="number" id="parent-split-amount" required>
     </label>
     <button type="submit" id="split-button">拆分</button>
 </form>
 <div id="result">
-    <h2>拆分数：</h2>
-    <ul id="request-split-number"></ul>
-    <h2>子拆分数：</h2>
-    <ul id="parent-split-number"></ul>
+    <!-- Result will be appended here -->
 </div>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     $(document).ready(function () {
+        $("#add-request-number").on("click", function () {
+            if ($(".request-number-input").length >= 10) {
+                alert("最多只能添加10个待拆分数输入框");
+                return;
+            }
+
+            let inputGroup = `
+                <div class="number-input-group" style="display: flex; justify-content: flex-start;">
+                    <label for="request-number-${$(".request-number-input").length}">
+                        待拆分数：
+                        <input type="number" class="request-number-input" id="request-number-${$(".request-number-input").length}" required>
+                    </label>
+                    <button type="button" class="delete-request-number" id="delete-request-number">删除</button>
+                </div>
+            `;
+            $("#request-number-container").append(inputGroup);
+            updateRemoveButtons();
+        });
+
+        $("#request-number-container").on("click", ".delete-request-number", function () {
+            $(this).parent().remove();
+            updateRemoveButtons();
+        });
+
+        // Add click event handler for copyable numbers in result items
+        $("#result").on("click", ".result-value span", function () {
+            const textToCopy = $(this).text();
+
+            // Create a notification element
+            const notification = $("<div class='copy-notification'>已将子拆分数: " + textToCopy + " 复制到粘贴板" + "</div>");
+
+            // Append the notification to the body
+            $("body").append(notification);
+
+            // Fade out the notification after 2 seconds (adjust as needed)
+            notification.fadeOut(2000, function () {
+                // Remove the notification after fade out
+                $(this).remove();
+            });
+
+            // Create a temporary input element and append it to the document
+            const tempInput = $("<input>");
+            $("body").append(tempInput);
+
+            // Set the value of the temporary input to the text to copy
+            tempInput.val(textToCopy).select();
+
+            // Copy the selected text
+            document.execCommand("copy");
+
+            // Remove the temporary input element
+            tempInput.remove();
+        });
+
+        function updateRemoveButtons() {
+            $(".delete-request-number").toggle($(".request-number-input").length > 1);
+        }
+
         $("#split-form").on("submit", function (e) {
             e.preventDefault();
-            let requestNumber = parseInt($("#request-number").val());
+
+            // Clear previous results
+            $("#result").empty();
+
             let parentSplitAmount = parseInt($("#parent-split-amount").val());
-            if (isNaN(requestNumber) || isNaN(parentSplitAmount)) {
+            if (isNaN(parentSplitAmount)) {
                 alert("请输入有效的数字");
                 return;
             }
-            if (!requestNumber.toString().endsWith("0")) {
-                alert("请输入以0结尾的数字");
+
+            const requestNumberList = $(".request-number-input").map(function () {
+                const value = parseInt(this.value);
+                if (isNaN(value) || !value.toString().endsWith("0") || value <= 0) {
+                    alert("每个待拆分数必须是正整数且以0结尾");
+                    return null;
+                }
+                return value;
+            }).get();
+
+            if (!requestNumberList.length) {
+                alert("至少提供一个待拆分数");
                 return;
             }
 
-            if (requestNumber <= 0) {
-                alert("请输入正整数");
-                return;
-            }
             let data = {
-                requestNumber: requestNumber,
+                requestNumberList: requestNumberList,
                 parentSplitAmount: parentSplitAmount,
             };
+
             $.ajax({
-                // url: "https://5468v7r942.zicp.fun/split/sum/list2obj",
-                // url: "http://121.41.113.237:8081/split/sum/list2obj",
-                url: "http://localhost:8081/split/sum/list2obj",
+                url: "https://5468v7r942.zicp.fun/split/sum/list",
+                // url: "http://121.41.113.237:8081/split/sum/list",
+                // url: "http://localhost:8081/split/sum/list  ",
                 method: "POST",
                 data: data,
-                // contentType: "application/json",
                 success: function (response) {
                     if (response.STATUS === "OK") {
-                        var requestNumber = response.DATA.requestNumber;
-                        var parentNumberList = response.DATA.parentNumberList;
-
-                        $("#request-split-number").text(requestNumber);
-                        $("#parent-split-number").empty();
-                        parentNumberList.forEach(function (parentNumber) {
-                            $("#parent-split-number").append(
-                                `<li>${parentNumber}</li>`
-                            );
+                        response.DATA.forEach(function (item, index) {
+                            const listItem = `
+                                <div class="result-item">
+                                    <div class="result-line">
+                                        <span class="result-label">待拆分数：</span>
+                                        <span class="result-value">${item.requestNumber}</span>
+                                    </div>
+                                    <div class="result-line">
+                                        <span class="result-label">子拆分数：</span>
+                                        <span class="result-value">${item.parentNumberList.map(num => `<span class="${num < 0 ? 'negative-value' : ''}">${num}</span>`).join(', ')}</span>
+                                    </div>
+                                </div>
+                            `;
+                            $("#result").append(listItem);
                         });
                     } else {
                         alert("服务器返回错误：" + response.MSG);

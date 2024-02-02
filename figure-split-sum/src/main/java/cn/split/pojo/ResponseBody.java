@@ -22,15 +22,8 @@ public class ResponseBody {
     private Integer requestNumber;
 
     /**
-     * 父级拆分数
+     * 拆分列表
      */
-    private Integer parentNumber;
-
-    /**
-     * 返回计算后的列表
-     */
-    private List<Integer> sonNumberList;
-
     private List<Integer> parentNumberList;
 
 }
