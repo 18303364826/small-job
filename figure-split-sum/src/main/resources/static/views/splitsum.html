@@ -3,7 +3,7 @@
 <head>
     <title>数字拆分</title>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <style>
         #split-button {
             padding: 3px 8px;
@@ -108,15 +108,15 @@
     <div id="request-number-container">
         <div class="number-input-group" style="display: flex; justify-content: flex-start;">
             <label for="request-number-0">待拆分数：
-                <input type="number" class="request-number-input" id="request-number-0" required>
+                <input class="request-number-input" id="request-number-0" required type="number">
             </label>
-            <button type="button" id="add-request-number">添加</button>
+            <button id="add-request-number" type="button">添加</button>
         </div>
     </div>
     <label for="parent-split-amount">拆分个数：
-        <input type="number" id="parent-split-amount" required>
+        <input id="parent-split-amount" required type="number">
     </label>
-    <button type="submit" id="split-button">拆分</button>
+    <button id="split-button" type="submit">拆分</button>
 </form>
 <div id="result">
     <!-- Result will be appended here -->

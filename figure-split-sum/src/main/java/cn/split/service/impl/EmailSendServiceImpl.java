@@ -33,6 +33,22 @@ public class EmailSendServiceImpl implements EmailSendService {
     private EmailConfig emailConfig;
 
     /**
+     * 调用文件
+     */
+    public static Map<String, Object> getResultMap(String url) throws RuntimeException {
+        try {
+            String result = HttpUtil.get(url);
+            Map<?, ?> map = JSON.parseObject(result, Map.class);
+            logger.info("接口请求结果:{}", map);
+            Map<String, Object> resultMap = (Map<String, Object>) map.get("data");
+            logger.info("resultMap:{}", resultMap);
+            return resultMap;
+        } catch (Exception e) {
+            throw new RuntimeException("网站获取句子失败");
+        }
+    }
+
+    /**
      * 定时任务发送邮件
      */
     @Override
@@ -89,21 +105,5 @@ public class EmailSendServiceImpl implements EmailSendService {
         String type = typeList.get(RANDOM.nextInt(typeList.size()));
         String url = EmailTypeEnum.getUrlByType(type);
         return getResultMap(url);
-    }
-
-    /**
-     * 调用文件
-     */
-    public static Map<String, Object> getResultMap(String url) throws RuntimeException {
-        try {
-            String result = HttpUtil.get(url);
-            Map<?, ?> map = JSON.parseObject(result, Map.class);
-            logger.info("接口请求结果:{}", map);
-            Map<String, Object> resultMap = (Map<String, Object>) map.get("data");
-            logger.info("resultMap:{}", resultMap);
-            return resultMap;
-        } catch (Exception e) {
-            throw new RuntimeException("网站获取句子失败");
-        }
     }
 }

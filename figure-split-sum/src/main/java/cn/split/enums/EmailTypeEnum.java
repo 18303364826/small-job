@@ -22,6 +22,17 @@ public enum EmailTypeEnum {
     DJT("https://api.shadiao.pro/du", "毒鸡汤"),
     ;
 
+    /**
+     * 静态映射，用于根据type获取相应的content
+     */
+    private static final Map<String, String> nameToUrlMap = new HashMap<>();
+
+    static {
+        for (EmailTypeEnum value : EmailTypeEnum.values()) {
+            nameToUrlMap.put(value.name(), value.getUrl());
+        }
+    }
+
     private final String url;
     private final String content;
 
@@ -34,25 +45,6 @@ public enum EmailTypeEnum {
     EmailTypeEnum(String url, String content) {
         this.url = url;
         this.content = content;
-    }
-
-    public String getUrl() {
-        return url;
-    }
-
-    public String getContent() {
-        return content;
-    }
-
-    /**
-     * 静态映射，用于根据type获取相应的content
-     */
-    private static final Map<String, String> nameToUrlMap = new HashMap<>();
-
-    static {
-        for (EmailTypeEnum value : EmailTypeEnum.values()) {
-            nameToUrlMap.put(value.name(), value.getUrl());
-        }
     }
 
     /**
@@ -75,5 +67,13 @@ public enum EmailTypeEnum {
             typeList.add(value.name());
         }
         return typeList;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public String getContent() {
+        return content;
     }
 }
