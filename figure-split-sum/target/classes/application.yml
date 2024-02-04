@@ -1,2 +1,10 @@
 server:
   port: 8081
+
+# 电子邮件配置
+email:
+  host: smtp.163.com # SMTP地址
+  port: 25
+  from: 吃饭了吗<18303364826@163.com> # 发件人昵称
+  pass: FTGAVZFOTINYROSS
+  user: 18303364826@163.com # 邮箱地址
