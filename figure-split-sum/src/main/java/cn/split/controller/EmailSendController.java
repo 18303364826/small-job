@@ -24,7 +24,7 @@ public class EmailSendController {
      * 定时任务发送邮件
      * 每隔一秒执行一次
      */
-//    @Scheduled(cron = "*/1 * * * * *")
+//    @Scheduled(cron = "*/5 * * * * *")
     @Scheduled(cron = "0 6 22 * * ?")
     @GetMapping("/send")
     public void sendEmail() {
