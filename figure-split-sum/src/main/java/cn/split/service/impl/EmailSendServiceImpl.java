@@ -14,6 +14,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -106,4 +111,44 @@ public class EmailSendServiceImpl implements EmailSendService {
         String url = EmailTypeEnum.getUrlByType(type);
         return getResultMap(url);
     }
+
+    public static void main(String[] args) throws Exception {
+
+        String receipttime = "2023-07-01 12:00:00";
+        String handletime = "2023-07-06 23:33:00";
+
+        // 定义时间格式
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+        // 解析时间字符串为Date对象
+        Date startDate = format.parse(receipttime);
+        Date endDate = format.parse(handletime);
+
+        // 将Date对象转换为LocalDateTime对象
+        LocalDateTime startDateTime = startDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+        LocalDateTime endDateTime = endDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+
+        // 计算时间差
+        Duration duration = Duration.between(startDateTime, endDateTime);
+
+        // 计算天数、小时和分钟
+        long days = duration.toDays();
+        long hours = duration.toHours() % 24;
+        long minutes = duration.toMinutes() % 60;
+
+        // 构建用时字符串
+        StringBuilder result = new StringBuilder();
+        if (days > 0) {
+            result.append(days).append("天");
+        }
+        if (hours > 0) {
+            result.append(hours).append("小时");
+        }
+        if (minutes > 0) {
+            result.append(minutes).append("分");
+        }
+        System.out.println("result.toString() = " + result.toString());
+
+    }
+
 }
