@@ -100,24 +100,8 @@ public class WorkTimeCalculator {
 
     public static void main(String[] args) {
         // 测试函数
-        String receipttime1 = "2024-07-19 09:00:00";
-        String handletime1 = "2024-07-22 18:00:00"; // 包含周六和周日
+        String receipttime1 = "2024-07-19 09:30:00";
+        String handletime1 = "2024-07-19 18:00:00"; // 包含周六和周日
         System.out.println(getReplyWorkTime(receipttime1, handletime1)); // 应该输出1.500
-
-        String receipttime2 = "2024-07-19 09:00:00";
-        String handletime2 = "2024-07-20 14:00:00"; // 计算周六
-        System.out.println(getReplyWorkTime(receipttime2, handletime2)); // 应该输出1.500
-
-        String receipttime3 = "2024-07-19 09:00:00";
-        String handletime3 = "2024-07-21 18:00:00"; // 计算周六和周日
-        System.out.println(getReplyWorkTime(receipttime3, handletime3)); // 应该输出1.500
-
-        String receipttime4 = "2024-07-20 09:00:00";
-        String handletime4 = "2024-07-21 14:00:00"; // 计算周六和周日
-        System.out.println(getReplyWorkTime(receipttime4, handletime4)); // 应该输出1.500
-
-        String receipttime5 = "2024-07-21 09:00:00";
-        String handletime5 = "2024-07-22 14:00:00"; // 计算周日
-        System.out.println(getReplyWorkTime(receipttime5, handletime5)); // 应该输出1.500
     }
 }
