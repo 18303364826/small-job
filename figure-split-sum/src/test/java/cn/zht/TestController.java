@@ -6,7 +6,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigDecimal;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
@@ -68,28 +70,72 @@ public class TestController {
     }
 
     /**
-     * 时间查询列表
-     * 当前日期前24个月的时间列表,格式(yyyy-MM)
-     * 返回 List<Map<String, String>> 格式，Map 中键与值相同
+     * (月初)时间查询列表
+     * 当前日期前24个月月初的时间列表,格式(yyyy-MM-dd HH:mm:ss)
+     * 返回 List<Map<String, String>> 格式，Map 中键为月份，值为月份月初时间
      */
     @Test
     public void test6() {
-        logger.info("当前月份向前推算24个月,格式(yyyy-MM)");
-        List<Map<String, String>> dateList = new ArrayList<>();
+        logger.info("当前月份向前推算24个月,格式(yyyy-MM-dd HH:mm:ss)");
+        List<Map<String, String>> startTimeQueryList = new ArrayList<>();
+        DateTimeFormatter monthFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+        LocalDate currentDate = LocalDate.now();
+
+        for (int i = 0; i < 24; i++) {
+            LocalDate date = currentDate.minusMonths(i);
+            String value = date.format(monthFormatter);
+            LocalDate localDate = date.withDayOfMonth(1);
+            String format = localDate.format(monthFormatter);
+            System.err.println("format = " + format);
+            // 获取当前月的第一天，并设置时间为 00:00:00
+            LocalDateTime startOfMonth = date.withDayOfMonth(1).atStartOfDay();
+            String code = startOfMonth.format(dateTimeFormatter);
+
+            Map<String, String> dateMap = new HashMap<>();
+            dateMap.put("code", code);
+            dateMap.put("value", value);
+            startTimeQueryList.add(dateMap);
+        }
+
+        logger.info("时间列表: {}", startTimeQueryList);
+    }
+
+    @Test
+    public void test7() {
+        logger.info("当前月份向前推算24个月,格式(yyyy-MM-dd HH:mm:ss)");
+        List<Map<String, String>> endTimeQueryList = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM");
 
         LocalDate currentDate = LocalDate.now();
 
         for (int i = 0; i < 24; i++) {
             LocalDate date = currentDate.minusMonths(i);
-            String formattedDate = date.format(formatter);
+            String value = date.format(formatter);
+
+            // 获取当前月的最后一天
+            LocalDate lastDayOfMonth = date.withDayOfMonth(date.lengthOfMonth());
+            String format = lastDayOfMonth.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            System.err.println("format = " + format);
+            String code = lastDayOfMonth.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")) + " 23:59:59";
 
             Map<String, String> dateMap = new HashMap<>();
-            dateMap.put(formattedDate, formattedDate);
-            dateList.add(dateMap);
+            dateMap.put("code", code);
+            dateMap.put("value", value);
+            endTimeQueryList.add(dateMap);
         }
 
-        logger.info("时间列表: {}", dateList);
+        logger.info("时间列表: {}", endTimeQueryList);
+    }
+
+    @Test
+    public void test8() {
+        Object str = null;
+        String xxx = (String) str;
+        System.out.println("xxx = " + xxx);
+        String format = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
+        System.out.println("format = " + format);
     }
 
 }
