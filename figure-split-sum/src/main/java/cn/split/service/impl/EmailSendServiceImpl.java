@@ -44,7 +44,7 @@ public class EmailSendServiceImpl implements EmailSendService {
         try {
             String result = HttpUtil.get(url);
             Map<?, ?> map = JSON.parseObject(result, Map.class);
-            logger.info("接口请求结果:{}", map);
+//            logger.info("接口请求结果:{}", map);
             Map<String, Object> resultMap = (Map<String, Object>) map.get("data");
             logger.info("resultMap:{}", resultMap);
             return resultMap;
