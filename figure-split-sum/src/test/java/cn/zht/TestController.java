@@ -1,5 +1,7 @@
 package cn.zht;
 
+import cn.hutool.core.util.IdcardUtil;
+import org.apache.commons.lang3.StringUtils;
 import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,6 +13,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class TestController {
     Logger logger = LoggerFactory.getLogger(TestController.class);
@@ -138,4 +141,80 @@ public class TestController {
         System.out.println("format = " + format);
     }
 
+    @Test
+    public void test9() {
+        List<Map<String, Object>> headlist = new ArrayList<>();
+
+        // 示例数据
+        Map<String, Object> map1 = new HashMap<>();
+        map1.put("headid", "1");
+        map1.put("paymentmethod", "A");
+        headlist.add(map1);
+
+        Map<String, Object> map2 = new HashMap<>();
+        map2.put("headid", "2");
+        map2.put("paymentmethod", "A");
+        headlist.add(map2);
+
+        Map<String, Object> map3 = new HashMap<>();
+        map3.put("headid", "2");
+        map3.put("paymentmethod", "A");
+        headlist.add(map3);
+
+        Map<String, Object> map4 = new HashMap<>();
+        map4.put("headid", "3");
+        map4.put("paymentmethod", "B");
+        headlist.add(map4);
+
+        Map<String, String> headidMap = headlist.stream().filter(map -> "A".equals(map.get("paymentmethod")) || "B".equals(map.get("paymentmethod")))  // 只筛选 paymentmethod 为 A 或 B 的记录
+                .collect(Collectors.groupingBy(map -> map.get("paymentmethod").toString(),             // 以 paymentmethod 为分组键
+                        Collectors.mapping(map -> "'" + Objects.toString(map.get("headid"), "") + "'",  // 转换 headid 并加单引号
+                                Collectors.collectingAndThen(Collectors.toSet(),                    // 去重
+                                        set -> set.stream().filter(id -> !id.isEmpty()).collect(Collectors.joining(","))  // 拼接成逗号分隔的字符串
+                                ))));
+        System.out.println("headidMap = " + headidMap);
+    }
+
+    @Test
+    public void test10() {
+        String sql = "";
+        String starttime = "";
+        String endtime = "";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        // 如果开始时间和结束时间都为空，则设置默认时间区间为前 30 天
+        if (StringUtils.isEmpty(starttime) && StringUtils.isEmpty(endtime)) {
+            LocalDate today = LocalDate.now();
+            LocalDate thirtyDaysAgo = today.minusDays(30);
+            starttime = thirtyDaysAgo.format(formatter);
+            endtime = today.format(formatter);
+        }
+
+        if (StringUtils.isNotEmpty(starttime)) {
+            sql += " and a.shipdate >= '" + starttime + " 00:00:00'";
+        }
+
+        if (StringUtils.isNotEmpty(endtime)) {
+            sql += " and a.shipdate < '" + endtime + " 23:59:59'";
+        }
+        System.err.println("sql = " + sql);
+    }
+
+    @Test
+    public void test11() {
+        String idcard = "510723199510063364";
+        int ageByIdCard = IdcardUtil.getAgeByIdCard(idcard);
+        System.out.println("ageByIdCard = " + ageByIdCard);
+        String cityCodeByIdCard = IdcardUtil.getCityCodeByIdCard(idcard);
+        System.out.println("cityCodeByIdCard = " + cityCodeByIdCard);
+        String provinceByIdCard = IdcardUtil.getProvinceByIdCard(idcard);
+        System.out.println("provinceByIdCard = " + provinceByIdCard);
+    }
+
+    @Test
+    public void test12() {
+        int i = 1 / 0;
+        System.out.println("i = " + i);
+    }
+    
 }
