@@ -212,9 +212,9 @@ public class TestController {
     }
 
     @Test
-    public void test12() {
+    public void test12() throws Exception {
         int i = 1 / 0;
         System.out.println("i = " + i);
     }
-    
+
 }
