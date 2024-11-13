@@ -213,8 +213,58 @@ public class TestController {
 
     @Test
     public void test12() throws Exception {
-        int i = 1 / 0;
-        System.out.println("i = " + i);
+        String returnstatus = "";
+        BigDecimal totalReturnqty = new BigDecimal("5");//退货数量
+        BigDecimal totalConsignqty = new BigDecimal("4");//补发数量
+        int compareTo = totalReturnqty.compareTo(totalConsignqty);
+        if (compareTo == 0) {
+            returnstatus = "G";//已补发
+        } else if (compareTo > 0) {
+            returnstatus = "F";//部分补发
+        } else if (compareTo < 0) {
+            throw new Exception("补发数量不能大于退货数量");
+        }
+        System.out.println("returnstatus = " + returnstatus);
+    }
+
+    @Test
+    public void test13() {
+        List<Map<String, Object>> productmaplist = new ArrayList<>();
+        Map<String, Object> map1 = new HashMap<>();
+        map1.put("productdate", "2024-11-12");
+        map1.put("consignqty", "22");
+        productmaplist.add(map1);
+        Map<String, Object> map2 = new HashMap<>();
+        map2.put("productdate", "2024-11-12");
+        map2.put("consignqty", "23");
+        productmaplist.add(map2);
+        Map<String, Object> map3 = new HashMap<>();
+        map3.put("productdate", "2024-11-13");
+        map3.put("consignqty", "55");
+        productmaplist.add(map3);
+        /*//使用stream流将productmaplist中的productdate相同的数据的consignqty求和,并最终得到List<Map<String, Object>>,要求输出的map的key为productdate,value为求和后的consignqty
+        List<Map<String, Object>> result = productmaplist.stream()
+                .collect(Collectors.groupingBy(
+                        map -> (String) map.get("productdate"),  // 按 productdate 分组
+                        Collectors.mapping(
+                                map -> new BigDecimal(String.valueOf(map.get("consignqty"))),  // 将 consignqty 转换为 BigDecimal
+                                Collectors.reducing(BigDecimal.ZERO, BigDecimal::add)  // 累加 consignqty
+                        )
+                ))
+                .entrySet().stream()
+                .map(entry -> {
+                    Map<String, Object> resultMap = new HashMap<>();
+                    resultMap.put("productdate", entry.getKey());
+                    resultMap.put("consignqty", entry.getValue());
+                    return resultMap;
+                })
+                .collect(Collectors.toList());
+        System.out.println("result = " + result);*/
+        //使用stream流将productmaplist中consignqty求和得到一个BigDecimal
+        BigDecimal totalConsignqty = productmaplist.stream()
+                .map(map -> new BigDecimal(String.valueOf(map.get("consignqty"))))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        System.out.println("totalConsignqty = " + totalConsignqty);
     }
 
 }
