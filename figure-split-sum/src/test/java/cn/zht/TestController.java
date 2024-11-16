@@ -215,7 +215,7 @@ public class TestController {
     public void test12() throws Exception {
         String returnstatus = "";
         BigDecimal totalReturnqty = new BigDecimal("5");//退货数量
-        BigDecimal totalConsignqty = new BigDecimal("4");//补发数量
+        BigDecimal totalConsignqty = new BigDecimal("7");//补发数量
         int compareTo = totalReturnqty.compareTo(totalConsignqty);
         if (compareTo == 0) {
             returnstatus = "G";//已补发
@@ -265,6 +265,73 @@ public class TestController {
                 .map(map -> new BigDecimal(String.valueOf(map.get("consignqty"))))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         System.out.println("totalConsignqty = " + totalConsignqty);
+    }
+
+    @Test
+    public void test14() {
+        /*
+        水旗,4.0000000000,5.0000000000
+        工装(春夏）,6.0000000000,6.0000000000
+        工装(春夏）,7.0000000000,7.0000000000
+         */
+
+        List<HashMap<String, Object>> itemqtyMapList = new ArrayList<>();
+        HashMap<String, Object> map1 = new HashMap<>();
+        map1.put("itemname", "水旗");
+        map1.put("reissueqty", "6.0000000000");
+        map1.put("returnqty", "5.0000000000");
+        itemqtyMapList.add(map1);
+        HashMap<String, Object> map2 = new HashMap<>();
+        map2.put("itemname", "工装(春夏）");
+        map2.put("reissueqty", "4.0000000000");
+        map2.put("returnqty", "5.0000000000");
+        itemqtyMapList.add(map2);
+        HashMap<String, Object> map3 = new HashMap<>();
+        map3.put("itemname", "工装(春夏）");
+        map3.put("reissueqty", "4.0000000000");
+        map3.put("returnqty", "5.0000000000");
+        itemqtyMapList.add(map3);
+
+        String itemnameStr = itemqtyMapList.stream()
+                .filter(map -> {
+                    BigDecimal reissueQty = new BigDecimal(map.get("reissueqty").toString());
+                    BigDecimal returnQty = new BigDecimal(map.get("returnqty").toString());
+                    return reissueQty.compareTo(returnQty) == 0;        // 比较 reissueqty 和 returnqty 是否不相等
+                })
+                .map(map -> map.get("itemname").toString())             // 获取 itemname
+                .filter(itemname -> !itemname.isEmpty())                // 过滤掉空的 itemname
+                .distinct()                                             // 去重
+                .collect(Collectors.joining(","));           // 拼接成逗号分隔的字符串
+        System.out.println("itemnameStr = " + itemnameStr);
+    }
+
+    @Test
+    public void test15() {
+        List<HashMap<String, Object>> itemqtyMapList = new ArrayList<>();
+        HashMap<String, Object> map1 = new HashMap<>();
+        map1.put("itemname", "水旗");
+        map1.put("reissueqty", "5.0000000000");
+        map1.put("returnqty", "5.0000000000");
+        itemqtyMapList.add(map1);
+        HashMap<String, Object> map2 = new HashMap<>();
+        map2.put("itemname", "工装(春夏）");
+        map2.put("reissueqty", "5.0000000000");
+        map2.put("returnqty", "5.0000000000");
+        itemqtyMapList.add(map2);
+        HashMap<String, Object> map3 = new HashMap<>();
+        map3.put("itemname", "工装(春夏）");
+        map3.put("reissueqty", "5.0000000000");
+        map3.put("returnqty", "5.0000000000");
+        itemqtyMapList.add(map3);
+        // 检查是否所有 reissueqty 和 returnqty 都相等
+        boolean allEqual = itemqtyMapList.stream()
+                .allMatch(map -> {
+                    BigDecimal reissueQty = new BigDecimal(map.get("reissueqty").toString());
+                    BigDecimal returnQty = new BigDecimal(map.get("returnqty").toString());
+                    return reissueQty.compareTo(returnQty) == 0;
+                });
+
+        System.out.println("allEqual: " + allEqual);
     }
 
 }
