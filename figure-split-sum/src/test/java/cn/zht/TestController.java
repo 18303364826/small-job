@@ -1,6 +1,9 @@
 package cn.zht;
 
+import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.IdcardUtil;
+import cn.hutool.extra.pinyin.PinyinUtil;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.Test;
 import org.slf4j.Logger;
@@ -102,7 +105,10 @@ public class TestController {
             startTimeQueryList.add(dateMap);
         }
 
-        logger.info("时间列表: {}", startTimeQueryList);
+        logger.warn("时间列表: {}", startTimeQueryList);
+        logger.error("时间列表: {}", startTimeQueryList);
+        logger.debug("时间列表: {}", startTimeQueryList);
+        logger.trace("时间列表: {}", startTimeQueryList);
     }
 
     @Test
@@ -332,6 +338,115 @@ public class TestController {
                 });
 
         System.out.println("allEqual: " + allEqual);
+    }
+
+    @Test
+    public void test16() {
+        //初始化一个集合
+        List<String> list = Arrays.asList("a", "b", "c", "d", "e", "f", "g", "h", "i", "j");
+        //获取集合中前5个元素
+        List<String> subList = list.subList(0, 5);
+        //打印结果
+        System.out.println(subList);
+        //使用stream流遍历集合,并将元素转换为大写
+        List<String> upperCaseList = list.stream()
+                .map(String::toUpperCase)
+                .collect(Collectors.toList());
+        System.out.println(upperCaseList);
+        //使用stream流给集合中的元素添加前缀,并将结果转换为大写, 并打印出来
+        List<String> prefixList = list.stream()
+                .map(s -> "prefix_" + s)
+                .map(String::toUpperCase)
+                .collect(Collectors.toList());
+        System.out.println(prefixList);
+    }
+
+    @Test
+    public void test17() {
+        String str = "好吃佬快餐鱼（五香、麻辣混合）238g";
+        //汉字转简拼,全拼
+        String pinyin = PinyinUtil.getPinyin(str, "");
+        System.out.println("pinyin = " + pinyin);
+        String firstLetter = PinyinUtil.getFirstLetter(str, "");
+        System.out.println("firstLetter = " + firstLetter);
+        boolean 〇 = PinyinUtil.isChinese('〇');
+        System.out.println("〇 = " + 〇);
+    }
+
+    @Test
+    public void test18() {
+        HashMap<String, String> map = new HashMap<>();
+        boolean notEmpty = MapUtil.isNotEmpty(map);
+        System.out.println("notEmpty = " + notEmpty);
+        HashMap<Object, Object> map1 = MapUtil.newHashMap(1, false);
+        System.out.println("map1 = " + map1);
+    }
+
+    @Test
+    public void test19() throws Exception {
+        String jsonData = "{\"STATUS\":\"OK\",\"DATA\":[{\"code\":811,\"value\":\"(3051门店库)通利福尼亚(3051)\"},{\"code\":932,\"value\":\"ly002(ly002)\"},{\"code\":801,\"value\":\"lya(lya)\"},{\"code\":804,\"value\":\"lyb(lyb)\"},{\"code\":818,\"value\":\"lyc(lyc)\"},{\"code\":823,\"value\":\"lyd(lyd)\"},{\"code\":830,\"value\":\"lye(lye)\"},{\"code\":849,\"value\":\"lyf(lyf)\"},{\"code\":852,\"value\":\"lyg(lyg)\"},{\"code\":874,\"value\":\"lyh(lyh)\"},{\"code\":876,\"value\":\"lyi(lyi)\"},{\"code\":885,\"value\":\"lyj(lyj)\"},{\"code\":923,\"value\":\"lyk(lyk)\"},{\"code\":924,\"value\":\"lyl(lyl)\"},{\"code\":928,\"value\":\"lym(lym)\"},{\"code\":948,\"value\":\"lyn(lyn)\"},{\"code\":237,\"value\":\"wh测试库(whkf)\"},{\"code\":685,\"value\":\"农夫山泉1号店(039508)\"},{\"code\":692,\"value\":\"农夫山泉3号店(039510)\"},{\"code\":955,\"value\":\"杨尚坡04(ysp04)\"},{\"code\":957,\"value\":\"杨尚坡05(ysp05)\"},{\"code\":959,\"value\":\"杨尚坡06(ysp06)\"},{\"code\":951,\"value\":\"杨尚坡(ysp02)\"},{\"code\":962,\"value\":\"杨杨(ysp07)\"},{\"code\":964,\"value\":\"杨杨(ysp08)\"},{\"code\":210,\"value\":\"演示库(yanshi)\"},{\"code\":1,\"value\":\"生鲜库(sxk1)\"},{\"code\":557,\"value\":\"绿茶1号店库房(0395001)\"},{\"code\":787,\"value\":\"门店库房(ly)\"},{\"code\":820,\"value\":\"门店库房(ly10)\"},{\"code\":822,\"value\":\"门店库房(ly11)\"},{\"code\":918,\"value\":\"鲜冻保定办事处(xd0312)\"},{\"code\":917,\"value\":\"鲜冻石家庄办事处(xd0311)\"},{\"code\":919,\"value\":\"鲜冻郑州办事处(xd0371)\"},{\"code\":938,\"value\":\"鲜冻驻马店办事处(xd0396)\"},{\"code\":787,\"value\":\"门店库房(ly)\"},{\"code\":820,\"value\":\"门店库房(ly10)\"},{\"code\":822,\"value\":\"门店库房(ly11)\"},{\"code\":932,\"value\":\"ly002(ly002)\"},{\"code\":811,\"value\":\"(3051门店库)通利福尼亚(3051)\"}]}";
+        // 使用 Jackson 解析 JSON 数据
+        ObjectMapper objectMapper = new ObjectMapper();
+        Map parsedData = objectMapper.readValue(jsonData, Map.class);
+        List<Map<String, Object>> dataList = (List<Map<String, Object>>) parsedData.get("DATA");
+
+        // 查找重复数据
+        Map<Map<String, Object>, Long> duplicates = dataList.stream()
+                .collect(Collectors.groupingBy(
+                        map -> map,
+                        LinkedHashMap::new, // 保证顺序
+                        Collectors.counting()
+                ))
+                .entrySet().stream()
+                .filter(entry -> entry.getValue() > 1) // 筛选出现次数大于1的项
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        Map.Entry::getValue
+                ));
+
+        // 打印重复项
+        System.out.println("重复数据如下：");
+        duplicates.forEach((key, value) -> System.out.println("数据: " + key + "，出现次数: " + value));
+        
+        //给出的json数据进行去重
+        List<Map<String, Object>> distinctDataList = dataList.stream()
+                .distinct()
+                .collect(Collectors.toList());
+        System.out.println("去重后数据如下：");
+        distinctDataList.forEach(System.err::println);
+    }
+
+    @Test
+    public void test20() throws Exception {
+        // JSON 数据
+        String jsonData = "[{\"batchcreate\":\"0\",\"code\":811,\"type\":\"N\",\"value\":\"(3051门店库)通利福尼亚(3051)\"},{\"batchcreate\":\"0\",\"code\":932,\"type\":\"N\",\"value\":\"ly002(ly002)\"},{\"batchcreate\":\"0\",\"code\":801,\"type\":\"N\",\"value\":\"lya(lya)\"},{\"batchcreate\":\"0\",\"code\":804,\"type\":\"Y\",\"value\":\"lyb(lyb)\"},{\"batchcreate\":\"0\",\"code\":818,\"type\":\"N\",\"value\":\"lyc(lyc)\"},{\"batchcreate\":\"0\",\"code\":823,\"type\":\"N\",\"value\":\"lyd(lyd)\"},{\"batchcreate\":\"0\",\"code\":830,\"type\":\"Y\",\"value\":\"lye(lye)\"},{\"batchcreate\":\"0\",\"code\":849,\"type\":\"N\",\"value\":\"lyf(lyf)\"},{\"batchcreate\":\"0\",\"code\":852,\"type\":\"Y\",\"value\":\"lyg(lyg)\"},{\"batchcreate\":\"2\",\"code\":874,\"type\":\"N\",\"value\":\"lyh(lyh)\"},{\"batchcreate\":\"2\",\"code\":876,\"type\":\"Y\",\"value\":\"lyi(lyi)\"},{\"batchcreate\":\"0\",\"code\":885,\"type\":\"N\",\"value\":\"lyj(lyj)\"},{\"batchcreate\":\"0\",\"code\":923,\"type\":\"N\",\"value\":\"lyk(lyk)\"},{\"batchcreate\":\"0\",\"code\":924,\"type\":\"Y\",\"value\":\"lyl(lyl)\"},{\"batchcreate\":\"0\",\"code\":928,\"type\":\"N\",\"value\":\"lym(lym)\"},{\"batchcreate\":\"0\",\"code\":948,\"type\":\"N\",\"value\":\"lyn(lyn)\"},{\"batchcreate\":\"3\",\"code\":237,\"type\":\"Y\",\"value\":\"wh测试库(whkf)\"},{\"batchcreate\":\"0\",\"code\":685,\"type\":\"Y\",\"value\":\"农夫山泉1号店(039508)\"},{\"batchcreate\":\"0\",\"code\":692,\"type\":\"N\",\"value\":\"农夫山泉3号店(039510)\"},{\"batchcreate\":\"1\",\"code\":955,\"type\":\"Y\",\"value\":\"杨尚坡04(ysp04)\"},{\"batchcreate\":\"1\",\"code\":957,\"type\":\"Y\",\"value\":\"杨尚坡05(ysp05)\"},{\"batchcreate\":\"1\",\"code\":959,\"type\":\"Y\",\"value\":\"杨尚坡06(ysp06)\"},{\"batchcreate\":\"1\",\"code\":951,\"type\":\"Y\",\"value\":\"杨尚坡(ysp02)\"},{\"batchcreate\":\"1\",\"code\":962,\"type\":\"Y\",\"value\":\"杨杨(ysp07)\"},{\"batchcreate\":\"1\",\"code\":964,\"type\":\"Y\",\"value\":\"杨杨(ysp08)\"},{\"batchcreate\":\"0\",\"code\":210,\"type\":\"Y\",\"value\":\"演示库(yanshi)\"},{\"batchcreate\":\"1\",\"code\":1,\"type\":\"N\",\"value\":\"生鲜库(sxk1)\"},{\"batchcreate\":\"0\",\"code\":557,\"type\":\"Y\",\"value\":\"绿茶1号店库房(0395001)\"},{\"batchcreate\":\"0\",\"code\":787,\"type\":\"N\",\"value\":\"门店库房(ly)\"},{\"batchcreate\":\"1\",\"code\":820,\"type\":\"Y\",\"value\":\"门店库房(ly10)\"},{\"batchcreate\":\"3\",\"code\":822,\"type\":\"Y\",\"value\":\"门店库房(ly11)\"},{\"batchcreate\":\"1\",\"code\":918,\"type\":\"Y\",\"value\":\"鲜冻保定办事处(xd0312)\"},{\"batchcreate\":\"1\",\"code\":917,\"type\":\"Y\",\"value\":\"鲜冻石家庄办事处(xd0311)\"},{\"batchcreate\":\"1\",\"code\":919,\"type\":\"Y\",\"value\":\"鲜冻郑州办事处(xd0371)\"},{\"batchcreate\":\"1\",\"code\":938,\"type\":\"Y\",\"value\":\"鲜冻驻马店办事处(xd0396)\"},{\"batchcreate\":\"0\",\"code\":787,\"type\":\"N\",\"value\":\"门店库房(ly)\"},{\"batchcreate\":\"1\",\"code\":820,\"type\":\"Y\",\"value\":\"门店库房(ly10)\"},{\"batchcreate\":\"3\",\"code\":822,\"type\":\"Y\",\"value\":\"门店库房(ly11)\"},{\"batchcreate\":\"0\",\"code\":932,\"type\":\"N\",\"value\":\"ly002(ly002)\"},{\"batchcreate\":\"0\",\"code\":811,\"type\":\"N\",\"value\":\"(3051门店库)通利福尼亚(3051)\"}]";
+
+        // 解析 JSON
+        ObjectMapper objectMapper = new ObjectMapper();
+//        List<Map<String, Object>> dataList = objectMapper.readValue(jsonData, new TypeReference<>() {
+//        });
+        List<Map<String, Object>> dataList = objectMapper.readValue(jsonData, List.class);
+        // 查找重复数据
+        Map<Map<String, Object>, Long> duplicates = dataList.stream()
+                .collect(Collectors.groupingBy(
+                        map -> map,
+                        LinkedHashMap::new, // 保证顺序
+                        Collectors.counting()
+                ))
+                .entrySet().stream()
+                .filter(entry -> entry.getValue() > 1) // 筛选出现次数大于1的项
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        Map.Entry::getValue
+                ));
+
+        // 打印结果
+        if (duplicates.isEmpty()) {
+            System.out.println("没有重复数据");
+        } else {
+            System.out.println("重复数据如下：");
+            duplicates.forEach((key, value) -> System.out.println("数据: " + key + "，出现次数: " + value));
+        }
     }
 
 }
