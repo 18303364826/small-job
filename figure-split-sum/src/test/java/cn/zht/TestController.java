@@ -482,7 +482,7 @@ public class TestController {
     public void test24() {
         BigDecimal b1 = new BigDecimal("100");
         BigDecimal b2 = new BigDecimal("2");
-        
+
         //除法
         BigDecimal divide = b1.divide(b2);
         System.out.println("divide = " + divide);
@@ -496,12 +496,34 @@ public class TestController {
         BigDecimal abs = b1.abs();
         System.out.println("abs = " + abs);
     }
-    
+
     @Test
     public void test25() {
         String url = "https://tas.shineway-soft.com/public/saas/sam/set/toolsmodel/toolchinamap/js/chinaarea.json";
+        int i = 0;
+        while (true) {
+            String result = HttpUtil.get(url);
+            i++;
+            logger.error("第{}次请求结果:{}", i, result);
+        }
+    }
+
+    @Test
+    public void test26() throws Exception {
+        //https://kityminder-img.gz.bcebos.com/b94cbd54b177b1570227d82a02e2def3a84b4d34
+        String url = "https://kityminder-img.gz.bcebos.com/b94cbd54b177b1570227d82a02e2def3a84b4d34";
         String result = HttpUtil.get(url);
         System.out.println("result = " + result);
+    }
+
+    @Test
+    public void test27() throws Exception {
+        //[{"paymentcode":"rmb","paymentdesc":"现金","paymentamt":9.9000000000,"headid":1392},{"paymentcode":"sqb","paymentdesc":"收钱吧","paymentamt":1.0000000000,"headid":1392}]
+        String jsonStr = "[{\"paymentcode\":\"rmb\",\"paymentdesc\":\"现金\",\"paymentamt\":9.9000000000,\"headid\":1392},{\"paymentcode\":\"sqb\",\"paymentdesc\":\"收钱吧\",\"paymentamt\":1.0000000000,\"headid\":1392}]";
+        List<Map<String, Object>> list = JsonUtil.fromJson(jsonStr, List.class);
+        //使用stream流将list中的paymentamt使用BigDecimal累加求和
+        BigDecimal sum = list.stream().map(map -> new BigDecimal(map.get("paymentamt").toString())).reduce(BigDecimal.ZERO, BigDecimal::add);
+        System.out.println("sum = " + sum);
     }
 
 
