@@ -9,12 +9,12 @@ public class Calculator {
         while (true) {
             System.out.println("请输入一个算式（如 3 + 2），或输入 'exit' 退出：");
             String input = scanner.nextLine();
-            
+
             if (input.equalsIgnoreCase("exit")) {
                 System.out.println("退出计算器...");
                 break;
             }
-            
+
             try {
                 String[] tokens = input.split(" ");
                 if (tokens.length != 3) {
