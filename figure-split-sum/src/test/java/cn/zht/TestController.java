@@ -19,6 +19,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class TestController {
     Logger logger = LoggerFactory.getLogger(TestController.class);
@@ -524,6 +525,106 @@ public class TestController {
         //使用stream流将list中的paymentamt使用BigDecimal累加求和
         BigDecimal sum = list.stream().map(map -> new BigDecimal(map.get("paymentamt").toString())).reduce(BigDecimal.ZERO, BigDecimal::add);
         System.out.println("sum = " + sum);
+    }
+
+    @Test
+    public void test28() throws Exception {
+        List<Map<String, Object>> resultList = new ArrayList<>();
+        HashMap<String, Object> map1 = new HashMap<>();
+        map1.put("cnlable", "当日");
+        map1.put("id", "1");
+        resultList.add(map1);
+        HashMap<String, Object> map2 = new HashMap<>();
+        map2.put("cnlable", "当月");
+        map2.put("id", "2");
+        resultList.add(map2);
+        HashMap<String, Object> map3 = new HashMap<>();
+        map3.put("cnlable", "当年");
+        map3.put("id", "3");
+        resultList.add(map3);
+        Map<String, Object> resultMap = resultList.stream()
+                .collect(Collectors.toMap(
+                        map -> map.get("cnlable").toString(),
+                        map -> map.get("id")
+                ));
+
+        System.out.println("resultMap = " + resultMap);
+        if (resultMap.containsKey("当月1")) {
+            System.err.println("存在");
+        }
+    }
+
+    @Test
+    public void test29() throws Exception {
+        // 获取两个列表
+        List<Map<String, String>> list1 = this.getSourceTypeList("purcustship");
+        List<Map<String, String>> list2 = this.getSourceTypeList("purship");
+
+        // 使用 Map 作为中间容器，键为 "code"，值为 Map 对象
+        Map<String, Map<String, String>> mapByCode = new LinkedHashMap<>();
+
+        // 将第一个列表的元素放入 Map
+        for (Map<String, String> item : list1) {
+            mapByCode.put(item.get("code"), item);
+        }
+
+        // 将第二个列表的元素放入 Map，如果键已存在则跳过
+        for (Map<String, String> item : list2) {
+            if (!mapByCode.containsKey(item.get("code"))) {
+                mapByCode.put(item.get("code"), item);
+            }
+        }
+
+        // 获取合并后的结果
+        List<Map<String, String>> mergedList = new ArrayList<>(mapByCode.values());
+
+        System.out.println("mergedList = " + mergedList);
+    }
+
+    @Test
+    public void test30() throws Exception {
+        // 获取两个列表
+        List<Map<String, String>> list1 = this.getSourceTypeList("purcustship");
+        List<Map<String, String>> list2 = this.getSourceTypeList("purship");
+
+        // 使用 Stream 将两个列表合并，并通过 code 去重
+        List<Map<String, String>> mergedList = new ArrayList<>(Stream.concat(list1.stream(), list2.stream())
+                .collect(Collectors.toMap(
+                        map -> map.get("code"),
+                        map -> map,
+                        (existing, replacement) -> existing,
+                        HashMap::new
+                )).values());
+
+        // 打印合并后的结果
+        System.out.println("mergedList = " + mergedList);
+    }
+
+
+    public List<Map<String, String>> getSourceTypeList(String menusource) throws Exception {
+        List<Map<String, String>> reMaps = new ArrayList<>();
+        if (menusource.equals("purcustship")) {//门店到货来源
+            String[] codeArr = {"A", "C", "D", "E", "F"};
+            String[] valueArr = {"自定义", "采购订单", "销售接收", "POS采购到货", "小程序到货"};
+            for (int i = 0; i < valueArr.length; i++) {
+                HashMap reMap = new HashMap();
+                reMap.put("code", codeArr[i]);
+                reMap.put("value", valueArr[i]);
+                reMaps.add(reMap);
+            }
+        } else if (menusource.equals("purship")) {
+            //采购到货来源
+            String[] codeArr = {"A", "B", "C"};
+            String[] valueArr = {"自定义", "双汇erp读入", "采购订单"};
+
+            for (int i = 0; i < valueArr.length; i++) {
+                HashMap reMap = new HashMap();
+                reMap.put("code", codeArr[i]);
+                reMap.put("value", valueArr[i]);
+                reMaps.add(reMap);
+            }
+        }
+        return reMaps;
     }
 
 
