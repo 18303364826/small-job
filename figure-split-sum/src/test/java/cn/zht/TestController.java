@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -625,6 +626,283 @@ public class TestController {
             }
         }
         return reMaps;
+        /*
+        
+                Map<String, Double> detailMap = detailList.stream()
+                .collect(Collectors.toMap(
+                        map -> map.get("itemcode").toString(),
+                        map -> Double.parseDouble(map.get("shipqty").toString()) * Double.parseDouble(map.get("shipprice").toString()) / detailList.stream().mapToDouble(item -> Double.parseDouble(item.get("shipqty").toString()) * Double.parseDouble(item.get("shipprice").toString())).sum()
+                ));
+        System.out.println("detailMap = " + detailMap);
+         */
+    }
+
+    @Test
+    public void test31() throws Exception {
+        String discountamt = "0.1"; // 总折扣金额
+        List<HashMap<String, Object>> detailList = new ArrayList<>();
+        HashMap<String, Object> detailmap1 = new HashMap<>();
+        detailmap1.put("itemcode", "00001");
+        detailmap1.put("shipqty", "15");
+        detailmap1.put("shipprice", "100");
+        detailList.add(detailmap1);
+        HashMap<String, Object> detailmap2 = new HashMap<>();
+        detailmap2.put("itemcode", "00002");
+        detailmap2.put("shipqty", "15");
+        detailmap2.put("shipprice", "200");
+        detailList.add(detailmap2);
+
+        // 使用 Stream 流计算每个商品的总金额(数量 * 金额)
+        Map<String, BigDecimal> proportionMap = detailList.stream()
+                .filter(map -> map.get("itemcode") != null && map.get("shipqty") != null && map.get("shipprice") != null)
+                .collect(Collectors.toMap(
+                        map -> map.get("itemcode").toString(),
+                        map -> new BigDecimal(map.get("shipqty").toString())
+                                .multiply(new BigDecimal(map.get("shipprice").toString()))
+                ));
+
+        // 计算总金额
+        BigDecimal totalAmount = proportionMap.values().stream()
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // 计算比例，保留两位小数
+        Map<String, BigDecimal> resultMap = proportionMap.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> entry.getValue().divide(totalAmount, 2, RoundingMode.HALF_UP) // 保留2位小数
+                ));
+
+        // 输出金额占比
+        System.out.println("金额占比: " + resultMap);
+
+        // 按照占比计算折扣金额，并保留两位小数
+        Map<String, BigDecimal> discountMap = resultMap.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> entry.getValue()
+                                .multiply(new BigDecimal(discountamt))
+                                .setScale(2, RoundingMode.HALF_UP) // 保留两位小数
+                ));
+
+        // 输出折扣金额
+        System.out.println("折扣金额: " + discountMap);
+    }
+
+    @Test
+    public void test32() throws Exception {
+        String discountamt = "0.1"; // 总折扣金额
+        List<HashMap<String, Object>> detailList = new ArrayList<>();
+        HashMap<String, Object> detailmap1 = new HashMap<>();
+        detailmap1.put("itemcode", "00001");
+        detailmap1.put("shipqty", "15");
+        detailmap1.put("shipprice", "100");
+        detailList.add(detailmap1);
+        HashMap<String, Object> detailmap2 = new HashMap<>();
+        detailmap2.put("itemcode", "00001");
+        detailmap2.put("shipqty", "15");
+        detailmap2.put("shipprice", "100");
+        detailList.add(detailmap2);
+
+        // 使用 Stream 流计算每个商品的总金额(数量 * 金额)
+        Map<String, BigDecimal> proportionMap = detailList.stream()
+                .filter(map -> map.get("itemcode") != null
+                        && map.get("shipqty") != null
+                        && map.get("shipprice") != null)
+                .collect(Collectors.toMap(
+                        map -> map.get("itemcode").toString() + "_"
+                                + map.get("shipqty").toString() + "_"
+                                + map.get("shipprice").toString() + "_"
+                                + map.hashCode(),
+                        map -> new BigDecimal(map.get("shipqty").toString())
+                                .multiply(new BigDecimal(map.get("shipprice").toString()))
+                ));
+
+
+        // 计算总金额
+        BigDecimal totalAmount = proportionMap.values().stream()
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // 计算比例，保留两位小数
+        Map<String, BigDecimal> resultMap = proportionMap.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> entry.getValue().divide(totalAmount, 2, RoundingMode.HALF_UP) // 保留2位小数
+                ));
+
+        // 输出金额占比
+        System.out.println("金额占比: " + resultMap);
+
+        // 按照占比计算折扣金额，并保留两位小数
+        Map<String, BigDecimal> discountMap = resultMap.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> entry.getValue()
+                                .multiply(new BigDecimal(discountamt))
+                                .setScale(2, RoundingMode.HALF_UP) // 保留两位小数
+                ));
+
+        // 输出折扣金额
+        System.out.println("折扣金额: " + discountMap);
+    }
+
+    @Test
+    public void test33() throws Exception {
+        String discountamt = "0.1"; // 总折扣金额
+        List<HashMap<String, Object>> detailList = new ArrayList<>();
+        HashMap<String, Object> detailmap1 = new HashMap<>();
+        detailmap1.put("itemcode", "00001");
+        detailmap1.put("shipqty", "15");
+        detailmap1.put("shipprice", "100");
+        detailList.add(detailmap1);
+        HashMap<String, Object> detailmap2 = new HashMap<>();
+        detailmap2.put("itemcode", "00001");
+        detailmap2.put("shipqty", "15");
+        detailmap2.put("shipprice", "100");
+        detailList.add(detailmap2);
+
+        // 使用 Stream 流计算每个商品的总金额(数量 * 金额)，键加上哈希值确保唯一
+        Map<String, BigDecimal> proportionMap = detailList.stream()
+                .filter(map -> map.get("itemcode") != null
+                        && map.get("shipqty") != null
+                        && map.get("shipprice") != null)
+                .collect(Collectors.toMap(
+                        map -> map.get("itemcode").toString() + "_"
+                                + map.get("shipqty").toString() + "_"
+                                + map.get("shipprice").toString() + "_"
+                                + System.identityHashCode(map), // 使用内存地址确保唯一性
+                        map -> new BigDecimal(map.get("shipqty").toString())
+                                .multiply(new BigDecimal(map.get("shipprice").toString()))
+                ));
+
+
+        // 计算总金额
+        BigDecimal totalAmount = proportionMap.values().stream()
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // 计算比例，保留两位小数
+        Map<String, BigDecimal> resultMap = proportionMap.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> entry.getValue().divide(totalAmount, 2, RoundingMode.HALF_UP) // 保留2位小数
+                ));
+
+        // 输出金额占比
+        System.out.println("金额占比: " + resultMap);
+
+        // 按照占比计算折扣金额，并保留两位小数
+        Map<String, BigDecimal> discountMap = resultMap.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> entry.getValue()
+                                .multiply(new BigDecimal(discountamt))
+                                .setScale(2, RoundingMode.HALF_UP) // 保留两位小数
+                ));
+
+        // 输出折扣金额
+        System.out.println("折扣金额: " + discountMap);
+    }
+
+    @Test
+    public void test34() throws Exception {
+        String discountamt = "0.1"; // 总折扣金额
+        List<HashMap<String, Object>> detailList = new ArrayList<>();
+        HashMap<String, Object> detailmap1 = new HashMap<>();
+        detailmap1.put("itemcode", "00001");
+        detailmap1.put("shipqty", "15");
+        detailmap1.put("shipprice", "100");
+        detailList.add(detailmap1);
+        HashMap<String, Object> detailmap2 = new HashMap<>();
+        detailmap2.put("itemcode", "00001");
+        detailmap2.put("shipqty", "15");
+        detailmap2.put("shipprice", "100");
+        detailList.add(detailmap2);
+        System.out.println("最初 detailList = " + detailList);
+
+        // 使用 Stream 流计算每个商品的总金额(数量 * 金额)，键加上内存地址确保唯一
+        Map<String, BigDecimal> proportionMap = detailList.stream()
+                .filter(map -> map.get("itemcode") != null
+                        && map.get("shipqty") != null
+                        && map.get("shipprice") != null)
+                .collect(Collectors.toMap(
+                        map -> map.get("itemcode").toString() + "_"
+                                + map.get("shipqty").toString() + "_"
+                                + map.get("shipprice").toString() + "_"
+                                + System.identityHashCode(map), // 使用内存地址确保唯一性
+                        map -> new BigDecimal(map.get("shipqty").toString())
+                                .multiply(new BigDecimal(map.get("shipprice").toString()))
+                ));
+
+        // 计算总金额
+        BigDecimal totalAmount = proportionMap.values().stream()
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // 计算比例，保留两位小数
+        Map<String, BigDecimal> resultMap = proportionMap.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> entry.getValue().divide(totalAmount, 2, RoundingMode.HALF_UP) // 保留2位小数
+                ));
+
+        // 按照占比计算折扣金额，并保留两位小数
+        Map<String, BigDecimal> discountMap = resultMap.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> entry.getValue()
+                                .multiply(new BigDecimal(discountamt))
+                                .setScale(2, RoundingMode.HALF_UP) // 保留两位小数
+                ));
+
+        // 将折扣金额赋值回 detailList
+        detailList.forEach(detailmap -> {
+            String key = detailmap.get("itemcode").toString() + "_"
+                    + detailmap.get("shipqty").toString() + "_"
+                    + detailmap.get("shipprice").toString() + "_"
+                    + System.identityHashCode(detailmap); // 与 proportionMap 的 key 保持一致
+            BigDecimal discount = discountMap.getOrDefault(key, BigDecimal.ZERO);
+            detailmap.put("discountamt", discount); // 添加折扣金额到每个 Map
+        });
+
+        // 输出最终 detailList
+        System.out.println("最终 detailList: " + detailList);
+    }
+
+    @Test
+    public void test35() throws Exception {
+        String str =
+                "查询,中文/English,销售数量(吨),首页,完成,省份,加权价格,发出未到,日期,销售量(吨),日期 从,累计,当月,外贸成本,产品清单,币种,客户分类,已入库,销售数据,未销量(吨)," +
+                        "业务区域,到,销售价,客户代码,加均价,商品名称,产品,暂无数据,总量,月份,当日,客户名称,所在省份,维度,未发出,厂号," +
+                        "所选结束日期不可小于开始日期,所设置结束日期时分秒不可小于开始日期所设置时分秒,请选择完整的开始和结束日期,不能小于0大于24,不能小于0大于60,请输入正确的年份格式，yyyy或者yyyy年,阴历,阴历变成阳历,阴历日期,正月初五,年,闰,初一,该日期不在可返回区间，请重新选择," +
+                        "日历,返回今天,确认,阳历,开始日期,结束日期,日,一,二,三,四,五,六,月,1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月," +
+                        "提示信息！,确定,取消";
+        //将str中元素去重
+        String[] split = str.split(",");
+        Set<String> set = new HashSet<>(Arrays.asList(split));
+        StringBuilder stringBuilder = new StringBuilder();
+        for (String s : set) {
+            stringBuilder.append(s).append(",");
+        }
+        System.out.println(stringBuilder.toString());
+    }
+
+    @Test
+    public void test36() throws Exception {
+        List<String> batchsql = new ArrayList<>();
+        String str =
+                "查询,中文/English,销售数量(吨),首页,完成,省份,加权价格,发出未到,日期,销售量(吨),日期 从,累计,当月,外贸成本,产品清单,币种,客户分类,已入库,销售数据,未销量(吨)," +
+                        "业务区域,到,销售价,客户代码,加均价,商品名称,产品,暂无数据,总量,月份,当日,客户名称,所在省份,维度,未发出,厂号," +
+                        "所选结束日期不可小于开始日期,所设置结束日期时分秒不可小于开始日期所设置时分秒,请选择完整的开始和结束日期,不能小于0大于24,不能小于0大于60,请输入正确的年份格式，yyyy或者yyyy年,阴历,阴历变成阳历,阴历日期,正月初五,年,闰,初一,该日期不在可返回区间，请重新选择," +
+                        "日历,返回今天,确认,阳历,开始日期,结束日期,日,一,二,三,四,五,六,月,1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月," +
+                        "提示信息！,确定,取消";
+        //将str中元素去重
+        String[] split = str.split(",");
+        Set<String> set = new HashSet<>(Arrays.asList(split));
+        for (String s : set) {
+            String sql = "insert into ftm_language_lable (id, cnlable)"
+                    + " select (select nextval('ftm_language_lable_id')), '" + s + "'"
+                    + " where not exists (select 1 from ftm_language_lable where cnlable = '" + s + "');";
+            batchsql.add(sql);
+        }
+        System.out.println(batchsql);
     }
 
 
