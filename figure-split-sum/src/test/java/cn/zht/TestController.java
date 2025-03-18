@@ -1,10 +1,12 @@
 package cn.zht;
 
 import cn.hutool.core.date.DateUnit;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.IdcardUtil;
 import cn.hutool.extra.pinyin.PinyinUtil;
 import cn.hutool.http.HttpUtil;
+import cn.hutool.json.JSONUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.Test;
@@ -18,6 +20,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -882,7 +885,7 @@ public class TestController {
         System.out.println("result = " + JsonUtil.toJson(result));
         System.out.println("scoreMap = " + JsonUtil.toJson(scoreMap));
     }
-    
+
     @Test
     public void test42() throws Exception {
         //http://jskj.zgzhsw.net/Login/CheckLogin
@@ -896,7 +899,7 @@ public class TestController {
         System.out.println("post = " + post);
 
     }
-    
+
     @Test
     public void test43() throws Exception {
         String usercodes = "'hbwcs','zht','hbwcs2','wyk','hmd','zmz','zyf','xyy','gmj','lyf','kfry'";
@@ -909,7 +912,7 @@ public class TestController {
         // 输出结果
         System.out.println(userMap);
     }
-    
+
     @Test
     public void test44() throws Exception {
 //        int aa = 1 / 0;
@@ -923,5 +926,194 @@ public class TestController {
         System.out.println("language = " + language);
     }
 
+    @Test
+    public void test45() throws Exception {
+        String startmonth = "2000-01-01";
+        String endmonth = "2025-01-01";
+        //计算startmonth到endmonth之间的月份数,包含startmonth和endmonth如果月份数大于120，则抛出异常
+        try {
+            long monthCount = DateUtil.betweenMonth(DateUtil.parseDate(startmonth), DateUtil.parseDate(endmonth), true) + 1l;
+            System.err.println("月份数：" + monthCount);
+            if (monthCount > 120) {
+                throw new Exception("月份数大于120");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    public void test46() throws Exception {
+        String startmonth = "2015-01-01";
+        String endmonth = "2025-01-01";
+
+        // 定义日期格式化器
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        try {
+            // 将字符串转换为LocalDate
+            LocalDate startDate = LocalDate.parse(startmonth, formatter);
+            LocalDate endDate = LocalDate.parse(endmonth, formatter);
+
+            // 计算startDate到endDate之间的月份数，包含startDate和endDate
+            long monthCount = ChronoUnit.MONTHS.between(startDate, endDate) + 1;
+
+            System.err.println("月份数：" + monthCount);
+
+            // 如果月份数大于120则抛出异常
+            if (monthCount > 120) {
+                throw new Exception("月份数大于120");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    public void test47() throws Exception {
+        String startmonth = "2015-01";
+        String endmonth = "2025-01";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        long monthCount = ChronoUnit.MONTHS.between(
+                LocalDate.parse(startmonth + "-01", formatter),
+                LocalDate.parse(endmonth + "-01", formatter).plusMonths(1)  // 结束月份加一个月，以确保包含结束月
+        );
+        System.err.println("月份区间跨度: " + monthCount);
+        // 如果月份数大于120则抛出异常
+        if (monthCount > 120) {
+            throw new Exception("月份区间跨度超出限制,请调整月份区间,<br>限制120月内");
+        }
+
+    }
+
+    @Test
+    public void test48() throws Exception {
+        List<Map<String, String>> allItemnameList = allItemnameList();
+
+        List<Map<String, Object>> userCollectList = userCollectList();
+        
+        List<Map<String, Object>> userScoreList = userScoreList();
+        
+        List<Map<String, Object>> result = userCollectList.stream()
+                .map(user -> {
+                    Map<String, Object> newUser = new HashMap<>(user);
+                    allItemnameList.forEach(item -> newUser.put(item.get("itemname"), ""));
+                    return newUser;
+                })
+                .collect(Collectors.toList());
+
+        Map<String, List<Map<String, Object>>> resultMap = result.stream()
+                .collect(Collectors.groupingBy(user -> (String) user.get("usercode")));
+
+        Map<String, List<Map<String, Object>>> userScoreMap = userScoreList.stream()
+                .collect(Collectors.groupingBy(score -> (String) score.get("usercode")));
+        
+
+        System.out.println("resultMap = " + resultMap);
+        //遍历resultMap,将userScoreMap中用户对应的分值赋值给resultMap中对应用户的itemname
+        resultMap.forEach((usercode, userList) -> {
+            List<Map<String, Object>> scores = userScoreMap.getOrDefault(usercode, Collections.emptyList());
+
+            // 遍历该用户的评分项
+            scores.forEach(score -> {
+                String itemname = (String) score.get("itemname");
+                Double scoreValue = (Double) score.get("scorevalue");
+
+                // 遍历 resultMap 里的用户列表（可能是多个）
+                userList.forEach(user -> user.put(itemname, scoreValue));
+            });
+        });
+
+        System.out.println("结果: " + JSONUtil.toJsonStr(resultMap));
+
+        List<Map<String, Object>> resultList = resultMap.values().stream()
+                .flatMap(Collection::stream)
+                .collect(Collectors.toList());
+
+        System.out.println("resultList = " + resultList);
+
+    }
+
+    private static List<Map<String, Object>> userScoreList() {
+        List<Map<String, Object>> userScoreList = Arrays.asList(
+                createScore("kfry", -10.0, "重大事故"),
+                createScore("zyt", -23.0, "重大事故"),
+                createScore("kfry", -1.0, "工作纪律"),
+                createScore("kfry", -1.0, "客户服务"),
+                createScore("zht", 5.0, "任务工期"),
+                createScore("zht", 20.0, "改进性建议"),
+                createScore("zht", 0.0, "代码质量-bug数"),
+                createScore("zyt", -2.0, "客户服务"),
+                createScore("zht", -2.4, "代码规范"),
+                createScore("kfry", -0.2, "代码规范"),
+                createScore("zht", 45.6, "代码质量-难度系数"),
+                createScore("kfry", -1.0, "数据安全"),
+                createScore("zht", -2.0, "工作纪律"),
+                createScore("zyt", 0.0, "任务工期"),
+                createScore("kfry", 0.0, "代码质量-bug数"),
+                createScore("zht", -3.0, "代码质量-返工次数"),
+                createScore("zyt", -3.0, "工作纪律"),
+                createScore("kfry", 5.0, "代码质量-难度系数"),
+                createScore("kfry", 1.0, "任务工期"),
+                createScore("kfry", 0.0, "代码质量-返工次数"),
+                createScore("zyt", -1.5, "代码规范"),
+                createScore("zyt", 0.0, "代码质量-bug数"),
+                createScore("zht", -30.0, "重大事故"),
+                createScore("zyt", 6.0, "代码质量-难度系数"),
+                createScore("zyt", 0.0, "代码质量-返工次数"),
+                createScore("zht", -111.0, "客户服务")
+        );
+        return userScoreList;
+    }
+
+    private static List<Map<String, String>> allItemnameList() {
+        List<Map<String, String>> allItemnameList = Arrays.asList(
+                createMap("itemname", "代码规范"),
+                createMap("itemname", "代码质量-bug数"),
+                createMap("itemname", "代码质量-返工次数"),
+                createMap("itemname", "代码质量-难度系数"),
+                createMap("itemname", "任务工期"),
+                createMap("itemname", "客户服务"),
+                createMap("itemname", "工作纪律"),
+                createMap("itemname", "改进性建议"),
+                createMap("itemname", "数据安全"),
+                createMap("itemname", "测试质量-发现bug"),
+                createMap("itemname", "测试质量-漏测bug"),
+                createMap("itemname", "重大事故")
+        );
+        return allItemnameList;
+    }
+
+    private static List<Map<String, Object>> userCollectList() {
+        List<Map<String, Object>> userCollectList = Arrays.asList(
+                createUser("zht", "张恒通", 100, 22.2),
+                createUser("zyt", "张云涛", 100, 76.5),
+                createUser("kfry", "开发1", 100, 92.8)
+        );
+        return userCollectList;
+    }
+
+    private static Map<String, String> createMap(String key, String value) {
+        Map<String, String> map = new HashMap<>();
+        map.put(key, value);
+        return map;
+    }
+
+    private static Map<String, Object> createUser(String usercode, String userdesc, int scorebegin, double scoreend) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("usercode", usercode);
+        map.put("userdesc", userdesc);
+        map.put("scorebegin", scorebegin);
+        map.put("scoreend", scoreend);
+        return map;
+    }
+
+    private static Map<String, Object> createScore(String usercode, double scorevalue, String itemname) {
+        Map<String, Object> map = new HashMap<>();
+        map.put("usercode", usercode);
+        map.put("scorevalue", scorevalue);
+        map.put("itemname", itemname);
+        return map;
+    }
 
 }
