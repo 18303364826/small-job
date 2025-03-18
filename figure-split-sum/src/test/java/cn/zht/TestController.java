@@ -14,6 +14,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
@@ -24,7 +27,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 public class TestController {
     Logger logger = LoggerFactory.getLogger(TestController.class);
 
@@ -991,9 +993,9 @@ public class TestController {
         List<Map<String, String>> allItemnameList = allItemnameList();
 
         List<Map<String, Object>> userCollectList = userCollectList();
-        
+
         List<Map<String, Object>> userScoreList = userScoreList();
-        
+
         List<Map<String, Object>> result = userCollectList.stream()
                 .map(user -> {
                     Map<String, Object> newUser = new HashMap<>(user);
@@ -1007,7 +1009,7 @@ public class TestController {
 
         Map<String, List<Map<String, Object>>> userScoreMap = userScoreList.stream()
                 .collect(Collectors.groupingBy(score -> (String) score.get("usercode")));
-        
+
 
         System.out.println("resultMap = " + resultMap);
         //遍历resultMap,将userScoreMap中用户对应的分值赋值给resultMap中对应用户的itemname
@@ -1114,6 +1116,32 @@ public class TestController {
         map.put("scorevalue", scorevalue);
         map.put("itemname", itemname);
         return map;
+    }
+
+    public static void main(String[] args) {
+        try {
+            // 执行 git log 命令
+            ProcessBuilder processBuilder = new ProcessBuilder("git", "log");
+            processBuilder.redirectErrorStream(true); // 合并错误流到输入流
+            Process process = processBuilder.start();
+
+            // 读取输出
+            BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(process.getInputStream())
+            );
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line); // 直接打印日志，可按需解析
+            }
+
+            // 等待命令执行完成
+            int exitCode = process.waitFor();
+            if (exitCode != 0) {
+                System.err.println("Git命令执行失败，退出码: " + exitCode);
+            }
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
 }
