@@ -4,6 +4,7 @@ import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.IdcardUtil;
+import cn.hutool.crypto.digest.BCrypt;
 import cn.hutool.extra.pinyin.PinyinUtil;
 import cn.hutool.http.HttpUtil;
 import cn.hutool.json.JSONUtil;
@@ -1119,28 +1120,30 @@ public class TestController {
     }
 
     public static void main(String[] args) {
-        try {
-            // 执行 git log 命令
-            ProcessBuilder processBuilder = new ProcessBuilder("git", "log");
-            processBuilder.redirectErrorStream(true); // 合并错误流到输入流
-            Process process = processBuilder.start();
+        String hashedPassword = "$2a$10$ZGGXJ5nImkFs9Hg7fe5Dgug2e9S0Z/.t9FPlKevLknXujInke7lUK";
+        String foundPassword = null;
 
-            // 读取输出
-            BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(process.getInputStream())
-            );
-            String line;
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line); // 直接打印日志，可按需解析
-            }
+        // 简单的穷举法，假设密码只由小写字母组成，长度为1到3
+        for (char i = 'a'; i <= 'z'; i++) {
+            for (char j = 'a'; j <= 'z'; j++) {
+                for (char k = 'a'; k <= 'z'; k++) {
+                    String password = "" + i + j + k;
 
-            // 等待命令执行完成
-            int exitCode = process.waitFor();
-            if (exitCode != 0) {
-                System.err.println("Git命令执行失败，退出码: " + exitCode);
+                    // 验证密码是否匹配
+                    if (BCrypt.checkpw(password, hashedPassword)) {
+                        foundPassword = password;
+                        break;
+                    }
+                }
+                if (foundPassword != null) break;
             }
-        } catch (IOException | InterruptedException e) {
-            e.printStackTrace();
+            if (foundPassword != null) break;
+        }
+
+        if (foundPassword != null) {
+            System.out.println("找到匹配的密码: " + foundPassword);
+        } else {
+            System.out.println("未找到匹配的密码。");
         }
     }
 

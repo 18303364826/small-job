@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="requestEnterDialog-outContent">
+    <div class="requestEnterDialog-addContent-head clearfix">
+        <div class="requestEnterDialogHead clearfix">
+            <span class="requestEnterDialognew">新增</span>
+            <i class="requestEnterDialog-close">x</i>
+        </div>
+
+        <div class="requestEnterDialog-left clearfix">
+            <ul class="requestEnterDialog-ulList clearfix">
+                <li class="clearfix"><span>所属项目<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-itembox clearfix">
+                        <input class="requestEnterDialog-item" code="" name="item" type="text"/>
+                        <ul class="requestEnterDialog-showinspectwarecodelist"></ul>
+                    </div>
+                </li>
+                <li class="clearfix"><span>所属模块<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-modelbox clearfix">
+                        <input class="requestEnterDialog-modelcode" code="" name="modelcode" type="text"/>
+                        <ul class="requestEnterDialog-showinspectwarecodelist"></ul>
+                    </div>
+                </li>
+            </ul>
+            <ul class="requestEnterDialog-ulList clearfix">
+                <div class="requestEnterDialog-RequestTitle clearfix">
+                    <span>需求概要<span style="color: red;">*</span>：</span>
+                    <textarea class="requestEnterDialog-requesttitle" placeholder="请用一句话描述你的需求"></textarea>
+                </div>
+            </ul>
+            <ul class="requestEnterDialog-ulList clearfix">
+                <li class="clearfix"><span>优先级<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-levelbox clearfix">
+                        <select class="requestEnterDialog-level" name="level"></select>
+                    </div>
+                </li>
+                <li class="clearfix"><span>需求类型<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-requesttypebox clearfix">
+                        <select class="requestEnterDialog-requesttype" name="requesttype"></select>
+                    </div>
+                </li>
+                <li class="clearfix"><span>需求提出日期<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialogreqdatebox">
+                        <input class="requestEnterDialog-reqdate" name="reqdate" type="text"/> <i></i>
+                    </div>
+                </li>
+                <li class="clearfix"><span>要求完工日期<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-reqcompdatebox">
+                        <input class="requestEnterDialog-reqcompdate" name="reqcompdate" type="text"/> <i></i>
+                    </div>
+                </li>
+                <li class="clearfix"><span>需求属性<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-attributebox clearfix">
+                        <select class="requestEnterDialog-attribute" name="attribute"></select>
+                    </div>
+                </li>
+                <li class="clearfix"><span>需求提出单位<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-submitdeptbox clearfix">
+                        <input class="requestEnterDialog-submitdept" name="submitdept" type="text"></input>
+                    </div>
+                </li>
+                <li class="clearfix"><span>需求提出人<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-submituserbox clearfix">
+                        <input class="requestEnterDialog-submituser" name="submituser" type="text"></input>
+                    </div>
+                </li>
+                <li class="clearfix"><span>开发负责人<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-devmanagerbox clearfix">
+                        <input class="requestEnterDialog-devmanagernames" name="headusercode" type="text"/><i></i>
+                        <input class="requestEnterDialog-devmanagercodes" type="hidden" value=""/>
+
+                    </div>
+                </li>
+                <li class="clearfix"><span>测试人员<span style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-testusercodebox clearfix">
+                        <select class="requestEnterDialog-testusercode" name="testusercode"></select>
+                    </div>
+                </li>
+                <li class="uiusercode clearfix"><span>UI人员：</span>
+                    <div class="requestEnterDialog-uiusercodebox clearfix">
+                        <select class="requestEnterDialog-uiusercode" name="uiusercode"></select>
+                    </div>
+                </li>
+                <li class="clearfix"><span>需求文档：</span>
+                    <div class="requestEnterDialog-uploadbox">
+                        <button class="requestEnterDialog-upfileBtn">上传文件<input class="requestEnterDialog-UploadFiles" type="file"/></button>
+                        <span class="requestEnterDialogListBox">上传文件不得大于20Mb</span>
+                    </div>
+                </li>
+                <li class="clearfix"><span>ERP编号：</span>
+                    <div class="requestEnterDialog-erprequestnobox clearfix">
+                        <input class="requestEnterDialog-erprequestno" name="erprequestno" type="text"></input>
+                    </div>
+                </li>
+                <!--隐藏预估工时,当isdevuser为t时显示-->
+                <li class="evaluateworktime clearfix" style="display: none;"><span>预计工时<span
+                        style="color: red;">*</span>：</span>
+                    <div class="requestEnterDialog-evaluateworktimebox clearfix">
+                        <input class="requestEnterDialog-evaluateworktime" name="evaluateworktime" type="text"></input>
+                    </div>
+                </li>
+            </ul>
+            <ul class="requestEnterDialog-ulList clearfix">
+                <div class="requestEnterDialog-Requestdetails clearfix">
+                    <span>需求详情<span style="color: red;">*</span>：</span>
+                    <textarea class="requestEnterDialog-requestdetails" placeholder="详细、清晰地阐述你的需求,同时不要忽视面对面沟通的重要性"></textarea>
+                </div>
+            </ul>
+            <ul class="requestEnterDialog-ulList clearfix">
+                <div class="requestEnterDialog-ricTexEditor">
+                    <span>在线文档：</span>
+                    <div id="requestEnterDialog-containerbox">
+                        <div id="requestEnterDialog-container">
+                            <div id="requestEnterDialog-toolbar"></div>
+                            <div id="requestEnterDialog-btnContainer">
+                                <button id="requestEnterDialog-btn">全屏</button>
+                            </div>
+                        </div>
+                        <div id="requestEnterDialog-div3"></div>
+                    </div>
+                    <!--全屏模式-->
+                    <div id="requestEnterDialog-cover"></div>
+                </div>
+            </ul>
+            <div class="requestEnterDialog-button-div clearfix">
+                <input class="requestEnterDialog-requestno" type="hidden" value=""/>
+                <button class="requestEnterDialog-quxiao">取消</button>
+                <button class="requestEnterDialog-queding">确定</button>
+            </div>
+        </div>
+
+        <div class="requestEnterDialog-right clearfix">
+            <!--测试经理审批需求弹框-->
+            <div class="requestEnterDialog-auditBox">
+                <div class="requestEnterDialog-AuditInfo clearfix" id="requestEnterDialog-AuditInfo">
+                    <span>审批意见<span style="color: red;">*</span>：</span>
+                    <textarea class="requestEnterDialog-auditinfo" type="text"></textarea>
+                </div>
+                <div class="requestEnterDialog-isauditbox clearfix" id="requestEnterDialog-isauditboxID">
+                    <span>是否通过<span style="color: red;">*</span>：</span>
+                    <label class="requestEnterDialog-option">
+                        <input class="requestEnterDialog-isaudit" name="requestEnterDialog-isaudit" type="radio" value="f"/>
+                        <span>不通过</span>
+                    </label>
+                    <label class="requestEnterDialog-option">
+                        <input checked class="requestEnterDialog-isaudit" name="requestEnterDialog-isaudit" type="radio" value="t"/>
+                        <span>通过</span>
+                    </label>
+                </div>
+                <div class="requestEnterDialog-auditBox1 clearfix">
+                    <input class="requestEnterDialog-requestno" type="hidden" value=""/>
+                    <!--                    <button class="requestEnterDialog-audit">审批</button>-->
+                    <button class="requestEnterDialog-nextbutton">下一个</button>
+                    <button class="requestEnterDialog-lastbutton">上一个</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
