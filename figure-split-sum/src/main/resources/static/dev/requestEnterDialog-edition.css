@@ -155,16 +155,16 @@
 }
 
 .requestEnterDialog-ulList > li {
-    width: 33%; /* 每个 li 占 50% 宽度 */
+    width: 33%;
     margin-top: 10px;
-    box-sizing: border-box; /* 包含内边距和边框在宽度内 */
-    padding-right: 10px; /* 右侧间隙 */
+    box-sizing: border-box;
+    padding-right: 10px;
     margin-bottom: 1%;
 }
 
 /* 如果需要更精确的间隙控制，可以调整 padding-right 或 margin-right */
 .requestEnterDialog-ulList > li:last-child {
-    padding-right: 0; /* 最后一个 li 去掉右侧间隙 */
+    padding-right: 0;
 }
 
 .requestEnterDialog-ulList > li > span {
@@ -279,15 +279,6 @@
     display: block;
     float: left;
 }
-
-/*.requestEnterDialog-ricTexEditor > span {*/
-/*    width: 100px;*/
-/*    height: 34px;*/
-/*    line-height: 14px;*/
-/*    text-align: right;*/
-/*    display: block;*/
-/*    float: left;*/
-/*}*/
 
 #requestEnterDialog-containerbox {
     width: 100%;
@@ -457,20 +448,19 @@
     overflow: hidden;
     text-align: center;
     width: auto;
-    background-color: #22cb76; /* 若颜色显示异常，检查色值是否完整，如改为 #00bb44 这种完整十六进制 */
+    background-color: #22cb76;
     border: 1px solid #ddd;
     border-radius: 4px;
-    padding: 5px 32px 5px 10px; /* 右侧内边距给图标留空间，左侧内边距让文字不贴边 */
+    padding: 5px 32px 5px 10px;
     font-size: 12px;
     font-weight: normal;
     line-height: 18px;
     color: #fff;
     text-decoration: none;
-    /* 背景图设置：右侧显示，调整尺寸 */
     background-image: url(/public/saas/doa/model/requestEnter/image/upload.png);
     background-repeat: no-repeat;
-    background-position: right 10px center; /* 图标靠右，距右侧10px */
-    background-size: 16px 16px; /* 图标尺寸 */
+    background-position: right 10px center;
+    background-size: 16px 16px;
 }
 
 .requestEnterDialog-uploadbox > button > input {
@@ -536,7 +526,7 @@
     border-radius: 5px;
     font-size: 14px;
     color: #333;
-    resize: both; /* 允许用户自由调整宽度和高度 */
+    resize: both;
     padding-top: 10px;
 }
 
@@ -549,7 +539,7 @@
     border-radius: 5px;
     font-size: 14px;
     color: #333;
-    resize: both; /* 允许用户自由调整宽度和高度 */
+    resize: both;
     padding-top: 10px;
 }
 
@@ -562,7 +552,7 @@
 .requestEnterDialog-left {
     width: 70%;
     height: 100%;
-    border-right: 1px solid #ccc; /* 左侧添加 1px 灰色分割线 */
+    border-right: 1px solid #ccc;
 }
 
 .requestEnterDialog-right {
@@ -583,10 +573,10 @@
 
 /* 为禁用状态添加样式 */
 .requestEnterDialog-devmanagerbox > .requestEnterDialog-devmanagernames:disabled {
-    background-color: #f5f5f5; /* 浅灰色背景，表示不可输入 */
-    color: #535353; /* 文字颜色变淡 */
-    border: 1px solid #d9d9d9; /* 边框颜色变淡 */
-    cursor: not-allowed; /* 显示禁止符号 */
+    background-color: #f5f5f5;
+    color: #535353;
+    border: 1px solid #d9d9d9;
+    cursor: not-allowed;
 }
 
 
@@ -603,11 +593,11 @@
 /*测试经理审批弹框*/
 .requestEnterDialog-isaudit:disabled + span {
     pointer-events: none;
-    color: #999; /* 让禁用时变灰 */
+    color: #999;
 }
 
 .requestEnterDialog-AuditInfo {
-    position: relative; /* 让子元素的绝对定位基于这个容器 */
+    position: relative;
 }
 
 .requestEnterDialog-auditinfo {
@@ -621,48 +611,48 @@
     color: #333;
     margin-top: 20px;
     position: relative;
-    z-index: 1; /* 确保输入框正常显示 */
-    background: none; /* 移除背景，避免文字遮挡 */
+    z-index: 1;
+    background: none;
 }
 
 /* 额外添加一个 img 作为背景图片，放在输入框上方 */
 .requestEnterDialog-AuditInfo.waiting::after {
     content: "";
     position: absolute;
-    width: 100px; /* 根据实际图片大小调整 */
-    height: 100px; /* 根据实际图片大小调整 */
-    bottom: -20px; /* 调整这个值，使图片中心对准输入框右下角 */
-    right: 130px; /* 调整这个值，使图片中心对准输入框右下角 */
+    width: 100px;
+    height: 100px;
+    bottom: -20px;
+    right: 130px;
     background: url(/public/saas/doa/model/requestEnter/image/daishenpi.png) no-repeat center;
     background-size: contain;
-    z-index: 2; /* 确保图片在输入框上方 */
-    pointer-events: none; /* 避免影响用户输入 */
+    z-index: 2;
+    pointer-events: none;
 }
 
 .requestEnterDialog-AuditInfo.pass::after {
     content: "";
     position: absolute;
-    width: 100px; /* 根据实际图片大小调整 */
-    height: 100px; /* 根据实际图片大小调整 */
-    bottom: -20px; /* 调整这个值，使图片中心对准输入框右下角 */
-    right: 130px; /* 调整这个值，使图片中心对准输入框右下角 */
+    width: 100px;
+    height: 100px;
+    bottom: -20px;
+    right: 130px;
     background: url(/public/saas/doa/model/requestEnter/image/pass.png) no-repeat center;
     background-size: contain;
-    z-index: 2; /* 确保图片在输入框上方 */
-    pointer-events: none; /* 避免影响用户输入 */
+    z-index: 2;
+    pointer-events: none;
 }
 
 .requestEnterDialog-AuditInfo.nopass::after {
     content: "";
     position: absolute;
-    width: 100px; /* 根据实际图片大小调整 */
-    height: 100px; /* 根据实际图片大小调整 */
-    bottom: -20px; /* 调整这个值，使图片中心对准输入框右下角 */
-    right: 130px; /* 调整这个值，使图片中心对准输入框右下角 */
+    width: 100px;
+    height: 100px;
+    bottom: -20px;
+    right: 130px;
     background: url(/public/saas/doa/model/requestEnter/image/nopass.png) no-repeat center;
     background-size: contain;
-    z-index: 2; /* 确保图片在输入框上方 */
-    pointer-events: none; /* 避免影响用户输入 */
+    z-index: 2;
+    pointer-events: none;
 }
 
 .requestEnterDialog-auditBox {
@@ -676,7 +666,7 @@
 
 .requestEnterDialog-isauditbox {
     display: flex;
-    align-items: center; /* 让单选框和文字垂直居中 */
+    align-items: center;
     margin-left: 25px;
 }
 
@@ -699,8 +689,7 @@
     line-height: 22px;
     text-align: right;
     margin-top: 10px;
-    width: auto; /* 让文字宽度自适应 */
-    /*margin-right: 10px; !* 增加右侧间距 *!*/
+    width: auto;
     text-align: left;
 }
 
@@ -776,14 +765,14 @@
 .requestEnterDialog-option {
     display: flex;
     align-items: center;
-    margin-right: 100px; /* 让两个单选框之间有间距 */
+    margin-right: 100px;
     margin-top: 10px;
     cursor: pointer;
 }
 
 .requestEnterDialog-option > input[type="radio"] {
-    vertical-align: middle; /* 让单选框垂直居中 */
-    margin-top: -1px; /* 轻微向上调整，使其更对齐 */
+    vertical-align: middle;
+    margin-top: -1px;
     cursor: pointer;
 }
 
@@ -791,7 +780,7 @@
     width: auto;
     margin-left: 5px;
     float: none;
-    line-height: 1; /* 确保文字高度和单选框匹配 */
+    line-height: 1;
 }
 
 
@@ -852,7 +841,7 @@
     .requestEnterDialog-option {
         display: flex;
         align-items: center;
-        margin-right: 50px; /* 让两个单选框之间有间距 */
+        margin-right: 50px;
         margin-top: 10px;
         cursor: pointer;
     }
@@ -898,12 +887,12 @@
         right: 20px;
         background: url(/public/saas/doa/model/requestEnter/image/nopass.png) no-repeat center;
         background-size: contain;
-        z-index: 2; /* 确保图片在输入框上方 */
-        pointer-events: none; /* 避免影响用户输入 */
+        z-index: 2;
+        pointer-events: none;
     }
 
     .requestEnterDialog-ulList > li {
-        width: 50%; /* 每个 li 占 50% 宽度 */
+        width: 50%;
     }
 
     .requestEnterDialog-RequestTitle > textarea, .requestEnterDialog-Requestdetails > textarea {
@@ -922,14 +911,14 @@
         width: 100%;
         margin-bottom: 5px;
         position: relative;
-        margin-top: 0vh; /* 距离顶部20%视口高度 */
-        margin-left: -72%; /* 距离左边78% */
+        margin-top: 0vh;
+        margin-left: -72%;
     }
 
     .requestEnterDialog-option {
         display: flex;
         align-items: center;
-        margin-right: 63px; /* 让两个单选框之间有间距 */
+        margin-right: 63px;
         margin-top: 10px;
         cursor: pointer;
     }
@@ -942,10 +931,10 @@
     .requestEnterDialog-AuditInfo.waiting::after {
         content: "";
         position: absolute;
-        width: 100px; /* 根据实际图片大小调整 */
-        height: 100px; /* 根据实际图片大小调整 */
-        bottom: -20px; /* 调整这个值，使图片中心对准输入框右下角 */
-        right: 67px; /* 调整这个值，使图片中心对准输入框右下角 */
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 67px;
         background: url(/public/saas/doa/model/requestEnter/image/daishenpi.png) no-repeat center;
         background-size: contain;
         z-index: 2;
@@ -955,10 +944,10 @@
     .requestEnterDialog-AuditInfo.pass::after {
         content: "";
         position: absolute;
-        width: 100px; /* 根据实际图片大小调整 */
-        height: 100px; /* 根据实际图片大小调整 */
-        bottom: -20px; /* 调整这个值，使图片中心对准输入框右下角 */
-        right: 67px; /* 调整这个值，使图片中心对准输入框右下角 */
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 67px;
         background: url(/public/saas/doa/model/requestEnter/image/pass.png) no-repeat center;
         background-size: contain;
         z-index: 2;
@@ -968,14 +957,14 @@
     .requestEnterDialog-AuditInfo.nopass::after {
         content: "";
         position: absolute;
-        width: 100px; /* 根据实际图片大小调整 */
-        height: 100px; /* 根据实际图片大小调整 */
-        bottom: -20px; /* 调整这个值，使图片中心对准输入框右下角 */
-        right: 67px; /* 调整这个值，使图片中心对准输入框右下角 */
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 67px;
         background: url(/public/saas/doa/model/requestEnter/image/nopass.png) no-repeat center;
         background-size: contain;
-        z-index: 2; /* 确保图片在输入框上方 */
-        pointer-events: none; /* 避免影响用户输入 */
+        z-index: 2;
+        pointer-events: none;
     }
 
     .requestEnterDialog-RequestTitle > textarea, .requestEnterDialog-Requestdetails > textarea {
@@ -1028,7 +1017,7 @@
     .requestEnterDialog-option {
         display: flex;
         align-items: center;
-        margin-right: 66px; /* 让两个单选框之间有间距 */
+        margin-right: 66px;
         margin-top: 10px;
         cursor: pointer;
     }
@@ -1042,10 +1031,10 @@
     .requestEnterDialog-AuditInfo.waiting::after {
         content: "";
         position: absolute;
-        width: 100px; /* 根据实际图片大小调整 */
-        height: 100px; /* 根据实际图片大小调整 */
-        bottom: -20px; /* 调整这个值，使图片中心对准输入框右下角 */
-        right: 130px; /* 调整这个值，使图片中心对准输入框右下角 */
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 130px;
         background: url(/public/saas/doa/model/requestEnter/image/daishenpi.png) no-repeat center;
         background-size: contain;
         z-index: 2;
@@ -1055,10 +1044,10 @@
     .requestEnterDialog-AuditInfo.pass::after {
         content: "";
         position: absolute;
-        width: 100px; /* 根据实际图片大小调整 */
-        height: 100px; /* 根据实际图片大小调整 */
-        bottom: -20px; /* 调整这个值，使图片中心对准输入框右下角 */
-        right: 130px; /* 调整这个值，使图片中心对准输入框右下角 */
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 130px;
         background: url(/public/saas/doa/model/requestEnter/image/pass.png) no-repeat center;
         background-size: contain;
         z-index: 2;
@@ -1068,14 +1057,14 @@
     .requestEnterDialog-AuditInfo.nopass::after {
         content: "";
         position: absolute;
-        width: 100px; /* 根据实际图片大小调整 */
-        height: 100px; /* 根据实际图片大小调整 */
-        bottom: -20px; /* 调整这个值，使图片中心对准输入框右下角 */
-        right: 130px; /* 调整这个值，使图片中心对准输入框右下角 */
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 130px;
         background: url(/public/saas/doa/model/requestEnter/image/nopass.png) no-repeat center;
         background-size: contain;
-        z-index: 2; /* 确保图片在输入框上方 */
-        pointer-events: none; /* 避免影响用户输入 */
+        z-index: 2;
+        pointer-events: none;
     }
 }
 
