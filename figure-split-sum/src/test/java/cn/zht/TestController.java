@@ -21,6 +21,7 @@ import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -1145,6 +1146,12 @@ public class TestController {
         } else {
             System.out.println("未找到匹配的密码。");
         }
+    }
+
+    @Test
+    public void test49() {
+        Duration duration = Duration.ofMinutes(60 * 24);
+        logger.info("duration = {}", duration);
     }
 
 }
