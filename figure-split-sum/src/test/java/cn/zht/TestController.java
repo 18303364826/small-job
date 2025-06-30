@@ -24,6 +24,7 @@ import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -1150,10 +1151,10 @@ public class TestController {
 
     @Test
     public void test49() {
-        Duration duration = Duration.ofMinutes(60 * 24);
-        logger.info("duration = {}", duration);
-        //1111111
-        //2222222
+        DateTimeFormatter ymFormatter = DateTimeFormatter.ofPattern("yyyyMM");
+        String endStr = "202512";
+        endStr = String.valueOf(YearMonth.parse(endStr, ymFormatter).plusMonths(1)).replace("-", "");
+        System.out.println("endStr = " + endStr);
     }
 
 }
