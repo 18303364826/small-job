@@ -2,6 +2,8 @@ package cn.zht;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 public class DateValidator {
 
@@ -26,7 +28,13 @@ public class DateValidator {
 
     // 使用示例
     public static void main(String[] args) throws Exception {
-        String date = "2025-06-31";
-        checkDateFormat(date);
+        String batchno = "20250706";
+        try {
+            DateTimeFormatter batchFormatter = DateTimeFormatter.ofPattern("yyyyMMdd").withResolverStyle(ResolverStyle.SMART);
+            // 直接解析，不进行其他日期比较
+            LocalDate.parse(batchno, batchFormatter);
+        } catch (DateTimeParseException e) {
+            System.out.println("e.getMessage() = " + e.getMessage());
+        }
     }
 }    
