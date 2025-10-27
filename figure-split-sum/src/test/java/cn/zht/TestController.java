@@ -21,10 +21,7 @@ import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
-import java.time.Duration;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.YearMonth;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -1122,30 +1119,10 @@ public class TestController {
     }
 
     public static void main(String[] args) {
-        String hashedPassword = "$2a$10$ZGGXJ5nImkFs9Hg7fe5Dgug2e9S0Z/.t9FPlKevLknXujInke7lUK";
-        String foundPassword = null;
-
-        // 简单的穷举法，假设密码只由小写字母组成，长度为1到3
-        for (char i = 'a'; i <= 'z'; i++) {
-            for (char j = 'a'; j <= 'z'; j++) {
-                for (char k = 'a'; k <= 'z'; k++) {
-                    String password = "" + i + j + k;
-
-                    // 验证密码是否匹配
-                    if (BCrypt.checkpw(password, hashedPassword)) {
-                        foundPassword = password;
-                        break;
-                    }
-                }
-                if (foundPassword != null) break;
-            }
-            if (foundPassword != null) break;
-        }
-
-        if (foundPassword != null) {
-            System.out.println("找到匹配的密码: " + foundPassword);
-        } else {
-            System.out.println("未找到匹配的密码。");
+        int a = 99;
+        for (int i = 0; i < a; i++) {
+            int i1 = (i % 7) + 2;
+            System.err.println("i1 = " + i1);
         }
     }
 
@@ -1157,4 +1134,86 @@ public class TestController {
         System.out.println("endStr = " + endStr);
     }
 
+    @Test
+    public void test50() {
+        String receipttime = "2025-10-24 12:36:53";
+        String handletime = "2025-10-24 22:18:43";
+        String replyWorkTime = getReplyWorkTime(receipttime, handletime);
+        System.out.println("replyWorkTime = " + replyWorkTime);
+    }
+
+    public static String getReplyWorkTime(String receipttime, String handletime) {
+        // 定义时间格式
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+        // 解析接收时间和处理时间
+        LocalDateTime receiptDateTime = LocalDateTime.parse(receipttime, formatter);
+        LocalDateTime handleDateTime = LocalDateTime.parse(handletime, formatter);
+
+        // 工作日时间段
+        LocalTime workStartTime = LocalTime.of(9, 0);   // 上午9点
+        LocalTime workEndTime = LocalTime.of(18, 0);    // 下午18点
+        LocalTime lunchStartTime = LocalTime.of(12, 0); // 中午12点
+        LocalTime lunchEndTime = LocalTime.of(13, 0);   // 中午13点
+
+        // 初始化总分钟数
+        BigDecimal totalMinutes = BigDecimal.ZERO;
+
+        // 判断是否需要跳过周末
+        boolean skipWeekends = includesWholeWeekend(receiptDateTime, handleDateTime);
+
+        // 计算两个时间点之间的分钟数（排除午餐时间段和周末）
+        LocalDateTime currentDateTime = receiptDateTime;
+        while (currentDateTime.isBefore(handleDateTime)) {
+            // 当前时间的时分秒
+            LocalTime currentTime = currentDateTime.toLocalTime();
+            DayOfWeek currentDayOfWeek = currentDateTime.getDayOfWeek();
+
+            // 判断当前时间是否在工作日内且不在午餐时间段内
+            if ((currentDayOfWeek != DayOfWeek.SATURDAY && currentDayOfWeek != DayOfWeek.SUNDAY) ||
+                    (currentDayOfWeek == DayOfWeek.SATURDAY && !skipWeekends) ||
+                    (currentDayOfWeek == DayOfWeek.SUNDAY && !skipWeekends)) {
+                if ((currentTime.equals(workStartTime) || currentTime.isAfter(workStartTime)) &&
+                        currentTime.isBefore(workEndTime) &&
+                        !(currentTime.equals(lunchStartTime) ||
+                                (currentTime.isAfter(lunchStartTime) && currentTime.isBefore(lunchEndTime)))) {
+                    totalMinutes = totalMinutes.add(BigDecimal.ONE);
+                }
+            }
+
+            // 当前时间加一分钟
+            currentDateTime = currentDateTime.plusMinutes(1);
+        }
+
+        // 将分钟数转换为工时并保留三位小数
+        BigDecimal totalHours = totalMinutes.divide(BigDecimal.valueOf(60), 3, RoundingMode.HALF_UP); // 分钟数转换为小时
+        BigDecimal replyWorkHours = totalHours.divide(BigDecimal.valueOf(8), 3, RoundingMode.HALF_UP); // 小时数除以每天工作8小时
+        return replyWorkHours.setScale(3, RoundingMode.HALF_UP).toString();
+    }
+
+    private static boolean includesWholeWeekend(LocalDateTime start, LocalDateTime end) {
+        // 如果开始时间或结束时间为周六或周日，则返回 false
+        if (start.getDayOfWeek() == DayOfWeek.SATURDAY || start.getDayOfWeek() == DayOfWeek.SUNDAY ||
+                end.getDayOfWeek() == DayOfWeek.SATURDAY || end.getDayOfWeek() == DayOfWeek.SUNDAY) {
+            return false;
+        }
+
+        // 检查时间区间内是否包含周六和周日
+        LocalDateTime temp = start;
+        boolean containsSaturday = false;
+        boolean containsSunday = false;
+
+        while (temp.isBefore(end)) {
+            if (temp.getDayOfWeek() == DayOfWeek.SATURDAY) {
+                containsSaturday = true;
+            }
+            if (temp.getDayOfWeek() == DayOfWeek.SUNDAY) {
+                containsSunday = true;
+            }
+            temp = temp.plusDays(1);
+        }
+
+        // 如果时间区间包含周六和周日，返回 true，否则返回 false
+        return containsSaturday && containsSunday;
+    }
 }
