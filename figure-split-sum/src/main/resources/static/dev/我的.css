@@ -1,0 +1,523 @@
+.requestApplyAdjustDialog-right {
+    width: 30%;
+    /*height: 97%;*/
+}
+
+.requestApplyAdjustDialog-auditBox {
+    width: 30%;
+    position: absolute;
+    top: 50px;
+    left: 70%;
+    z-index: 9;
+    display: none;
+}
+
+.requestApplyAdjustDialog-AuditInfo {
+    position: relative;
+}
+
+.requestApplyAdjustDialog-AuditInfo.waiting::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: -20px;
+    right: 130px;
+    background: url(/public/saas/doa/model/requestApplyAdjust/image/daishenpi.png) no-repeat center;
+    background-size: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.requestApplyAdjustDialog-AuditInfo.pass::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: -20px;
+    right: 130px;
+    background: url(/public/saas/doa/model/requestApplyAdjust/image/pass.png) no-repeat center;
+    background-size: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.requestApplyAdjustDialog-AuditInfo.nopass::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: -20px;
+    right: 130px;
+    background: url(/public/saas/doa/model/requestApplyAdjust/image/nopass.png) no-repeat center;
+    background-size: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.requestApplyAdjustDialog-AuditInfo > textarea {
+    width: 67%;
+    height: 150px;
+    border: 1px solid #c6c6c6;
+    padding-left: 10px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    margin-top: 20px;
+    padding-top: 10px;
+    /* 防止其他样式破坏换行 */
+    white-space: pre-wrap ! important;
+    overflow-wrap: break-word;
+}
+
+.requestApplyAdjustDialog-AuditInfo > span {
+    width: 90px;
+    display: block;
+    float: left;
+    margin-left: 15px;
+    height: 22px;
+    line-height: 22px;
+    text-align: right;
+    margin-top: 20px;
+}
+
+.requestApplyAdjustDialog-auditinfo {
+    width: 67%;
+    height: 150px;
+    border: 1px solid #c6c6c6;
+    padding-left: 10px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+    background: none;
+}
+
+.requestApplyAdjustDialog-contactuser > span {
+    width: 90px;
+    display: block;
+    float: left;
+    margin-left: 15px;
+    height: 22px;
+    line-height: 22px;
+    text-align: right;
+    margin-top: 20px;
+}
+
+.requestApplyAdjustDialog-contactuser > select {
+    width: 67%;
+    height: 34px;
+    line-height: 34px;
+    float: left;
+    border: 1px solid #c6c6c6;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    margin-top: 15px;
+}
+
+.requestApplyAdjustDialog-endtimebox > span {
+    display: block;
+    float: left;
+    margin-left: 15px;
+    height: 22px;
+    line-height: 22px;
+    text-align: right;
+    margin-top: 20px;
+}
+
+.requestApplyAdjustDialog-endtimebox > input {
+    /*width: 67%;*/
+    height: 34px;
+    line-height: 34px;
+    float: left;
+    border: 1px solid #c6c6c6;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    margin-top: 15px;
+    padding-left: 10px;
+}
+
+.requestApplyAdjustDialog-endtimebox > i {
+    width: 34px;
+    height: 34px;
+    float: left;
+    background: url(/public/saas/doa/model/requestApplyAdjust/image/rili.png) no-repeat center center;
+    margin-top: 15px;
+    cursor: pointer;
+    margin-left: -34px;
+}
+
+.requestApplyAdjustDialog-endtimebox {
+    flex: 1; /* 自动平分宽度 */
+    display: flex; /* 内部继续横排 */
+    gap: 0px;
+}
+
+.requestApplyAdjustDialog-donedaysbox > input {
+    width: 12%;
+    height: 30px;
+    line-height: 34px;
+    float: left;
+    border: 1px solid #c6c6c6;
+    box-sizing: border-box;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    margin-top: 15px;
+    padding-left: 10px;
+}
+
+.requestApplyAdjustDialog-donedaysbox {
+    flex: 1; /* 自动平分宽度 */
+    display: flex; /* 内部继续横排 */
+    gap: 10px;
+}
+
+.requestApplyAdjustDialog-donedays1 {
+    display: block;
+    float: left;
+    margin-left: 10%;
+    height: 22px;
+    line-height: 22px;
+    text-align: right;
+    margin-top: 20px;
+}
+
+.requestApplyAdjustDialog-donedays2 {
+    display: block;
+    float: left;
+    /*margin-left: 15px;*/
+    height: 22px;
+    line-height: 22px;
+    text-align: right;
+    margin-top: 20px;
+}
+
+.requestApplyAdjustDialog-isauditbox {
+    display: flex;
+    align-items: center;
+    margin-left: 25px;
+}
+
+.requestApplyAdjustDialog-isauditbox > input {
+    margin-top: 10px;
+}
+
+.requestApplyAdjustDialog-isauditbox > div {
+    margin-left: 10px;
+    margin-top: 13px;
+    margin-right: 5px;
+}
+
+.requestApplyAdjustDialog-isauditbox > span {
+    width: 90px;
+    display: block;
+    float: left;
+    margin-left: 15px;
+    height: 22px;
+    line-height: 22px;
+    text-align: right;
+    margin-top: 10px;
+    width: auto;
+
+    text-align: left;
+}
+
+.requestApplyAdjustDialog-option > span {
+    width: 90px;
+    display: block;
+    float: left;
+    margin-left: 15px;
+    height: 22px;
+    line-height: 22px;
+    text-align: right;
+    margin-top: 10px;
+}
+
+.requestApplyAdjustDialog-option {
+    display: flex;
+    align-items: center;
+    margin-right: 100px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.requestApplyAdjustDialog-option > input[type="radio"] {
+    vertical-align: middle;
+    margin-top: -1px;
+    cursor: pointer;
+}
+
+.requestApplyAdjustDialog-option > span {
+    width: auto;
+    margin-left: 5px;
+    float: none;
+    line-height: 1;
+}
+
+/*测试经理审批弹框*/
+.requestApplyAdjustDialog-isaudit:disabled + span {
+    pointer-events: none;
+    color: #999;
+}
+
+.requestApplyAdjustDialog-lastbutton,
+.requestApplyAdjustDialog-nextbutton,
+.requestApplyAdjustDialog-audit,
+.requestApplyAdjustDialog-quxiao {
+    background: #f0f0f0;
+    color: #24341e;
+    border-radius: 5px;
+    padding: 0px 20px;
+    float: right;
+    margin-right: 4%;
+    margin-top: 10px;
+    border: none;
+    outline: none;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    display: inline-block;
+    overflow: hidden;
+    text-align: center;
+    width: auto;
+    min-width: 100px;
+    height: 34px;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 34px;
+    text-decoration: none;
+}
+
+.requestApplyAdjustDialog-quxiao {
+    border-radius: 5px;
+    padding: 0px 20px;
+    float: right;
+    margin-right: 1.5%;
+    margin-top: 10px;
+    border: none;
+    outline: none;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    display: inline-block;
+    overflow: hidden;
+    text-align: center;
+    width: auto;
+    min-width: 100px;
+    height: 34px;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 34px;
+    text-decoration: none;
+}
+
+.requestApplyAdjustDialog-quxiao {
+    background: #f0f0f0;
+    color: #24341e;
+}
+
+/* 针对1425px屏幕 */
+@media (min-width: 1425px) and (max-width: 1900px) {
+    .requestApplyAdjustDialog-option {
+        display: flex;
+        align-items: center;
+        margin-right: 50px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    .requestApplyAdjustDialog-auditBox1 {
+        width: 350px;
+        margin-top: 20px;
+        margin-left: 5%;
+    }
+
+    .requestApplyAdjustDialog-AuditInfo.waiting::after {
+        content: "";
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        bottom: -20px;
+        right: 20px;
+        background: url(/public/saas/doa/model/requestApplyAdjust/image/daishenpi.png) no-repeat center;
+        background-size: contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .requestApplyAdjustDialog-AuditInfo.pass::after {
+        content: "";
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        bottom: -20px;
+        right: 20px;
+        background: url(/public/saas/doa/model/requestApplyAdjust/image/pass.png) no-repeat center;
+        background-size: contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .requestApplyAdjustDialog-AuditInfo.nopass::after {
+        content: "";
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        bottom: -20px;
+        right: 20px;
+        background: url(/public/saas/doa/model/requestApplyAdjust/image/nopass.png) no-repeat center;
+        background-size: contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .requestApplyAdjustDialog-donedays1 {
+        margin-left: 19%;
+    }
+
+    .requestApplyAdjustDialog-lastbutton,
+    .requestApplyAdjustDialog-nextbutton,
+    .requestApplyAdjustDialog-audit,
+    .requestApplyAdjustDialog-quxiao {
+        min-width: 70px;
+    }
+}
+
+/* 针对1980px屏幕 */
+@media (min-width: 1910px) and (max-width: 2559px) {
+    .requestApplyAdjustDialog-option {
+        display: flex;
+        align-items: center;
+        margin-right: 63px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    .requestApplyAdjustDialog-auditBox1 {
+        margin-top: 20px;
+        margin-right: 35%;
+    }
+
+    .requestApplyAdjustDialog-AuditInfo.waiting::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 67px;
+        background: url(/public/saas/doa/model/requestApplyAdjust/image/daishenpi.png) no-repeat center;
+        background-size: contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .requestApplyAdjustDialog-AuditInfo.pass::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 67px;
+        background: url(/public/saas/doa/model/requestApplyAdjust/image/pass.png) no-repeat center;
+        background-size: contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .requestApplyAdjustDialog-AuditInfo.nopass::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 67px;
+        background: url(/public/saas/doa/model/requestApplyAdjust/image/nopass.png) no-repeat center;
+        background-size: contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .requestApplyAdjustDialog-donedays1 {
+        margin-left: 14%;
+    }
+
+    .requestApplyAdjustDialog-lastbutton,
+    .requestApplyAdjustDialog-nextbutton,
+    .requestApplyAdjustDialog-audit,
+    .requestApplyAdjustDialog-quxiao {
+        min-width: 70px;
+    }
+
+}
+
+/* 针对2560px屏幕 */
+@media (min-width: 2560px) {
+    .requestApplyAdjustDialog-option {
+        display: flex;
+        align-items: center;
+        margin-right: 66px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    .requestApplyAdjustDialog-auditBox1 {
+        width: 350px;
+        margin-top: 20px;
+        margin-left: 14%;
+    }
+
+    .requestApplyAdjustDialog-AuditInfo.waiting::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 130px;
+        background: url(/public/saas/doa/model/requestApplyAdjust/image/daishenpi.png) no-repeat center;
+        background-size: contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .requestApplyAdjustDialog-AuditInfo.pass::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 130px;
+        background: url(/public/saas/doa/model/requestApplyAdjust/image/pass.png) no-repeat center;
+        background-size: contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .requestApplyAdjustDialog-AuditInfo.nopass::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        bottom: -20px;
+        right: 130px;
+        background: url(/public/saas/doa/model/requestApplyAdjust/image/nopass.png) no-repeat center;
+        background-size: contain;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .requestApplyAdjustDialog-lastbutton,
+    .requestApplyAdjustDialog-nextbutton,
+    .requestApplyAdjustDialog-audit,
+    .requestApplyAdjustDialog-quxiao {
+        min-width: 100px;
+    }
+}
