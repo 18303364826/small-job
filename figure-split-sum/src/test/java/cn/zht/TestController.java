@@ -1149,6 +1149,7 @@ public class TestController {
         map2.put("displayScope", "task_xm");
         displayMap.put("request", map2);
         System.out.println("displayMap = " + displayMap);
+        System.out.println("displayMap = " + displayMap);
     }
 
     public static String getReplyWorkTime(String receipttime, String handletime) {
