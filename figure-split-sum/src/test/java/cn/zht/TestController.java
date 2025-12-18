@@ -4,7 +4,6 @@ import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.IdcardUtil;
-import cn.hutool.crypto.digest.BCrypt;
 import cn.hutool.extra.pinyin.PinyinUtil;
 import cn.hutool.http.HttpUtil;
 import cn.hutool.json.JSONUtil;
@@ -15,9 +14,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
@@ -1140,6 +1136,19 @@ public class TestController {
         String handletime = "2025-10-24 22:18:43";
         String replyWorkTime = getReplyWorkTime(receipttime, handletime);
         System.out.println("replyWorkTime = " + replyWorkTime);
+    }
+    
+    @Test
+    public void test51() {
+        Map<String, Map<String, String>> displayMap = new HashMap<>();
+        Map<String, String> map1 = new HashMap<>();
+        map1.put("displayScope", "task_xm");
+        map1.put("displayDimension", "dimension_fbpc");
+        displayMap.put("task", map1);
+        Map<String, String> map2 = new HashMap<>();
+        map2.put("displayScope", "task_xm");
+        displayMap.put("request", map2);
+        System.out.println("displayMap = " + displayMap);
     }
 
     public static String getReplyWorkTime(String receipttime, String handletime) {
