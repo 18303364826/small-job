@@ -39,10 +39,10 @@ public class EmailVo {
     private List<String> getDefaultTos() {
         // 设置默认值，这里可以根据需求设置你想要的默认值
         List<String> defaultTos = new ArrayList<>();
-        defaultTos.add("15100363460@qq.com");
-        defaultTos.add("1793325053@qq.com");
+//        defaultTos.add("928586036@qq.com");
+//        defaultTos.add("1793325053@qq.com");
 //        defaultTos.add("2954694183@qq.com");
-//        defaultTos.add("18303364826@163.com");
+        defaultTos.add("18303364826@163.com");
         return defaultTos;
     }
 }
