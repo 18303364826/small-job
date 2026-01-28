@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TestCOntroller {
+public class TestController {
     public List<Map<String, String>> getSourceTypeList(String menusource) throws Exception {
         List<Map<String, String>> reMaps = new ArrayList<>();
         if (menusource.equals("purcustship")) {//门店到货来源
